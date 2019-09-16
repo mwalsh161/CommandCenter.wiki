@@ -2,7 +2,7 @@
 
 This document is meant to help you understand how to operate CommandCenter, develop new functionality and learn how some of the underlying code works.
 
-There is a slack team dedicated to providing help and discussion with any aspect of the codebase. Feel free to request access: commandcenter-dev.slack.com
+There is a slack team dedicated to providing help and discussion with any aspect of the codebase. Feel free to request access: [commandcenter-dev.slack.com](commandcenter-dev.slack.com "slack page")
 
 ## Using CommandCenter
 Hopefully the use is quite intuitive, but you can find a [short guide](UsingCommandCenter) walking you through the various menus and controls. This won't cover use of a particular module. For that, you should reference the wiki page for that module.
