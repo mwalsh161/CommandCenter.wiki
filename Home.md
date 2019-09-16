@@ -7,7 +7,7 @@ There is a slack team dedicated to providing help and discussion with any aspect
 ## Using CommandCenter
 Hopefully the use is quite intuitive, but you can find a [short guide](UsingCommandCenter) walking you through the various menus and controls. This won't cover use of a particular module. For that, you should reference the wiki page for that module.
 
-While MATLAB is not super OS-dependent for most of its functionality, the graphics engine can be. As such, the GUI only displays well on a Windows. Everything *works* on other OS's, but it will be dificult to interact with the user interface (UI/GUI).
+While MATLAB is not super OS-dependent for most of its functionality, the graphics engine can be. As such, the GUI only displays well on a Windows. Everything *works* on other OS's, but it will be difficult to interact with the user interface (UI/GUI).
 
 ## Background/Terminology
 CommandCenter is designed to be a modular framework for robust and quick development.
