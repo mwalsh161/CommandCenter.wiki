@@ -5,7 +5,7 @@ A shorter intro of this can be found in the repo's [readme](https://github.com/m
 ### Contents
 - [Menus](#menus)
     - [File Menu](#file)
-    - [Module Menus](#module-(Experiments,-Stages**,-Imaging,-Sources,-Saving))
+    - [Module Menus](#module)
     - [Path Menu](#path)
 - [Manager Settings](#manager-settings)
 - [Module Selection](#module-selection)
@@ -36,7 +36,9 @@ A shorter intro of this can be found in the repo's [readme](https://github.com/m
 - **Git Pull:** Similar to reset, but also will remove CommandCenter from the MATLAB path (and all subdirectories) then perform a `git pull` before relaunching. Currently only supports pulling the `master` branch. If you were originally on the root path of the repo, you will be moved into a safe folder within the repo during all of this, then returned after finished.
 - **Send Logs:** Immediately send new log entries to the logging server. This is done by default when the inactivity monitor triggers or CommandCenter is closed.
 
-### **Module** (Experiments, Stages\**, Imaging, Sources, Saving)
+### **Module**
+_(Experiments, Stages\*\*, Imaging, Sources, Saving)_
+
 These menus are populated dynamically from the corresponding package in [Modules/+*](https://github.com/mwalsh161/CommandCenter/tree/master/Modules "Repo Location").
 Any nested package is represented as a submenu for further organization.
 Clicking on any module will result in loading (making a new instance _if_ necessary) for use in the left panel.
@@ -76,7 +78,7 @@ To understand what each property does, see the [managers page](Managers "Manager
 
 ## Module Selection
 This is quite straight forward. Simply open the appropriate menu at the top of the application and navigate to the appropriate module.
-The description of the [module menus](#module-(Experiments,-Stages**,-Imaging,-Sources,-Saving)) describes this process.
+The description of the [module menus](#module)) describes this process.
 
 Note, from a MATLAB perspective, nested [packages](https://www.mathworks.com/help/matlab/matlab_oop/scoping-classes-with-packages.html "MATLAB docs") will create submenus.
 
