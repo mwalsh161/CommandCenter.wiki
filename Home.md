@@ -5,7 +5,7 @@ This document is meant to help you understand how to operate CommandCenter, deve
 There is a slack team dedicated to providing help and discussion with any aspect of the codebase. Feel free to request access: [commandcenter-dev.slack.com](https://commandcenter-dev.slack.com "slack page")
 
 ## Using CommandCenter
-Hopefully the use is quite intuitive, but you can find a [short guide](UsingCommandCenter) walking you through the various menus and controls. This won't cover use of a particular module. For that, you should reference the wiki page for that module.
+Hopefully the use is quite intuitive, but you can find a [short guide](Using-Command-Center) walking you through the various menus and controls. This won't cover use of a particular module. For that, you should reference the wiki page for that module.
 
 While MATLAB is not super OS-dependent for most of its functionality, the graphics engine can be. As such, the GUI only displays well on a Windows. Everything *works* on other OS's, but it will be difficult to interact with the user interface (UI/GUI).
 
