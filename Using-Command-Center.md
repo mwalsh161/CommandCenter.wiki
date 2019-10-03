@@ -124,7 +124,7 @@ Every manager (many more details in the [managers page](Managers "Managers Wiki"
 1. `obj.active_module`
 2. `obj.modules`
 
-Note the manager name in `managers` has the following relationship between its properties and manager objects:
+Note the mapping of properties in `managers` to manager objects (and their associated menu):
 - Path -> PathManager (Path Menu)
 - DB -> DBManager (Saving Menu)
 - Experiment -> ExperimentManager (Experiments Menu)
