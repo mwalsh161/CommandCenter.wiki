@@ -1,5 +1,3 @@
-# Using CommandCenter
-
 A shorter intro of this can be found in the repo's [readme](https://github.com/mwalsh161/CommandCenter/blob/master/README.md "CommandCenter README.md").
 
 ### Contents
@@ -20,8 +18,8 @@ A shorter intro of this can be found in the repo's [readme](https://github.com/m
 ## Menus
 ### **File**
 - **Load Image in CC:** This will take a file that has been saved by either `Databases.AutoSave`, `Databases.Manual`, or an equivalent module that saves data to the filesystem without modification and load the raw data back into CommandCenter's image panel.
-- **Open Image in New Window:** Identical to the previous option, however instead of loading in CommandCenter's iamge panel, it will open a new [_Smart Image_](Managers#imaging-manager "Imaging Manager Wiki") window.
-- **Camera Calibration:** If there is an active imaging module loaded, this will be enabled. It will go through a process of taking images and asking the user to draw lines between features and specifying their size. Using these lines, a calibration value will be generated. Special action is taken when the imaging device is the same as the stage (e.g. the case of galvos). See [Imaging modules](Modules#imaging-manager "Imaging Modules Wiki") for more details.
+- **Open Image in New Window:** Identical to the previous option, however instead of loading in CommandCenter's iamge panel, it will open a new [_Smart Image_](smart-image "Smart Image Wiki") window.
+- **Camera Calibration:** If there is an active imaging module loaded, this will be enabled. It will go through a process of taking images and asking the user to draw lines between features and specifying their size. Using these lines, a calibration value will be generated. Special action is taken when the imaging device is the same as the stage (e.g. the case of galvos). See [Imaging modules](modules#imaging-manager "Imaging Modules Wiki") for more details.
 - **Color Map:** Control the [colormap](https://www.mathworks.com/help/matlab/ref/colormap.html "MATLAB docs") of captured images.
 
 <img src="static/CC_captures/file_color_map.png" alt="Color Map" width="300"/>
@@ -49,19 +47,19 @@ Clicking on a module that is loaded (check marked) will result in unloading it a
 
 \*\* The "Stages" menu will only list actively loaded modules in a disabled fashion.
 The "Edit" option at the end opens up a UI to modify the loaded stages.
-This is because the ordering of the stages matters ([more info](Managers#stage-manager "Stage Manager Wiki")).
+This is because the ordering of the stages matters ([more info](managers#stage-manager "Stage Manager Wiki")).
 
 ### **Path**
 The first set of options will be the set of configured paths that have already been created. Clicking on them will execute the instructions to transition the setup to that path.
 
 Assuming paths exist, the other available options are (some might not exist if there are no defined paths yet):
-- **New Path:** Open a UI to create a new path and associated set of instructions. See the [path manager](Managers#path-manager "Path Manager Wiki") for details.
+- **New Path:** Open a UI to create a new path and associated set of instructions. See the [path manager](managers#path-manager "Path Manager Wiki") for details.
 - **New Alias:** Create a new alias for an existing path.
 - **Remove Path/Alias:** Remove an existing path or alias permanently. Note that aliases will **not** be cleaned up even if their target path gets removed!
 - **View All:** Open a viewer to inspect each path/alias and their associated set of instructions.
 
 ## Manager Settings
-Long story short, [managers](Managers "More Info") are responsible for linking the left panel UI controls to the loaded module methods.
+Long story short, [managers](managers "More Info") are responsible for linking the left panel UI controls to the loaded module methods.
 The manageres also take care of dynamically populating the top menu items.
 
 Managers have their own (limitted) set of preferences that can be accessed through the file menu:
@@ -74,7 +72,7 @@ For example, the _imaging_ manager's settings panel looks like this:
 <img src="static/CC_captures/imaging_manager_edit.png" alt="Imager Manager Settings" width="250"/>
 
 Values changed are saved when the window is closed.
-To understand what each property does, see the [managers page](Managers "Managers Wiki").
+To understand what each property does, see the [managers page](managers "Managers Wiki").
 
 ## Module Selection
 This is quite straight forward. Simply open the appropriate menu at the top of the application and navigate to the appropriate module.
@@ -90,7 +88,7 @@ For example to load the package `Sources.msquared.SolsTiS`, located at [Modules/
 
 ## Module Control
 This section explains the various controls on the side panel.
-- Each [manager](Managers "Managers Wiki") (except the "Path" manager) gets their own section.
+- Each [manager](managers "Managers Wiki") (except the "Path" manager) gets their own section.
 - Every manager except the "Experiment" manager is capable of having multiple modules loaded simultaneously.
 - The "active module" refers to the module whose name appears in the dropdown menu that is highlighted in <font color="#EF6464">red</font> below.
 - The control panel can be "minimized" by clicking towards the top as indicated by the <font color="#8AB2E9">blue</font> region below.
@@ -120,7 +118,7 @@ While this shouldn't be necessary for most users, it can be handy.
 
 After CommandCenter has been launched, a variable called `managers` is automatically added to your base workspace in MATLAB.
 This is the container for all-things CommandCenter.
-Every manager (many more details in the [managers page](Managers "Managers Wiki")) has two property that are very useful for interacting with their loaded modules.
+Every manager (many more details in the [managers page](managers "Managers Wiki")) has two property that are very useful for interacting with their loaded modules.
 1. `obj.active_module`
 2. `obj.modules`
 
@@ -137,4 +135,4 @@ So, for example to get active module for the "Sources" manager, you would execut
 my_active_source = managers.Sources.active_module;
 ```
 
-The other properties are covered in the [managers page](Managers#manager-container "Managers Wiki").
+The other properties are covered in the [managers page](managers#manager-container "Managers Wiki").

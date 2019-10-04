@@ -4,6 +4,19 @@ This document is meant to help you understand how to operate CommandCenter, deve
 
 There is a slack team dedicated to providing help and discussion with any aspect of the codebase. Feel free to request access: [commandcenter-dev.slack.com](https://commandcenter-dev.slack.com "slack page")
 
+## Suggested Order to Read
+- CommandCenter Basics
+   1. [This document](#using-commandcenter)
+   1. [Using Command Center](using-command-center)
+   1. [Modules](modules)
+   1. [Managers](managers)
+   1. [Prefs](prefs)
+- Additional Resources/Features
+   1. [Pulse Sequences](pulse-sequences)
+   1. [QR Reader](qr-reader)
+   1. [Smart Sample](smart-sample)
+   1. [Smart Image](smart-image)
+
 ## Using CommandCenter
 Hopefully the use is quite intuitive, but you can find a [short guide](Using-Command-Center) walking you through the various menus and controls. This won't cover use of a particular module. For that, you should reference the wiki page for that module.
 
@@ -28,8 +41,8 @@ a class may inherit properties and methods from other classes (called the superc
 
  ### Unique to this codebase
  - [**Module:**](Modules) at its most basic form, a module is a class that is meant to provide control over some aspect of an experiment (e.g. a laser, camera and database/filesystem).
-    - [**Prefs:**](Modules#prefs) a module can define a set of prefs (which are class properties) that get saved between MATLAB sessions. This is a way to provide persistent memory from reloading modules to rebooting the computer. The way they are used is entirely up to the module.
-    - [**Settings:**](Modules#settings) the graphical interface provides two parts to the settings panel. The first part is shared with all modules of a given type (e.g. turning a source on/off) and enforced by the abstract superclass. The rest is dedicated to custom settings declared by the module. These are some set of the module's properties. For the most part, these are exactly the set of prefs.
+    - [**Prefs:**](Modules#prefs) a module can define a set of [prefs](prefs "Prefs Wiki") (which are class properties) that get saved between MATLAB sessions. This is a way to provide persistent memory from reloading modules to rebooting the computer. The way they are used is entirely up to the module.
+    - [**Settings:**](Modules#settings) the graphical interface provides two parts to the settings panel. The first part is shared with all modules of a given type (e.g. turning a source on/off) and enforced by the abstract superclass. The rest is dedicated to custom settings declared by the module. These are some set of the module's properties. For the most part, these are exactly the set of [prefs](prefs "Prefs Wiki").
  - [**Manager:**](Managers) a manager is a class that has the responsibility of providing the link between modules and the CommandCenter graphical interface.
 
  ## Basic Code Structure and Launching
@@ -56,7 +69,7 @@ This function has the responsibility to:
 5. Check that you are synced with the most recent `git` branches (and warn you if you aren't).
 6. Prepare the inactivity timer (initialized at 30 minutes).
 7. Assign the `managers` variable in the main workspace to the [ManagerContainer](managers#manager-container "Managers Container Wiki").
-8. Reset the `dbquit` failsafe. See [below](#quitting-debugging "dbquit Wiki") for details.
+8. Reset the `dbquit` failsafe. See [below](#quit-debugging-failsafe "dbquit Wiki") for details.
 
 ### Other relevant methods
 - `inactivity(timerH)` is called when the 30 minute timer discussed in the [opening function](the-opening-function) is triggered. See the [below](#inactivity-monitor "Inactivity Monitor Wiki") for more details on this concept.
@@ -80,9 +93,12 @@ The two places this flag is adjusted are:
 2. The `sandboxed_function` method in the manager superclass (see [managers](Managers "Manager Wiki") for more details.) which sets it to `false`. This is also the method that resets the clock back to the `timeout` property of the [Manager Container](managers#manager-container "Manager Container Wiki") after each call. It is called on _every_ action taken in CommandCenter that leads to interacting with a loaded module.
 
 The actions taken by the inactivity monitor being triggered are:
-- Coming Soon
+- Resetting the ["quit debugging" failsafe](#quit-debugging-failsafe "dbquit Wiki").
+- Iterate through DB, Experiment, Sources, Stages, and Imaging manager's [inactive](managers#shared-methods) methods.
+- Send new log messages to the central logging server.
+- Displaying a [modal](https://www.mathworks.com/help/matlab/ref/matlab.ui.figure-properties.html "MATLAB docs") dialog to the user of all actions taken (including those returned by managers.)
 
-## Quitting Debugging
+## Quit Debugging Failsafe
 As discussed briefly in the [README](https://github.com/mwalsh161/CommandCenter/blob/master/README.md#debugging "README: debugging"), quitting in the middle of debugging can cause unexpected behavior.
 As such, there is a failsafe in place to prevent the user from accidentally doing this.
 The _failsafe function_ is prepared in the opening function and all additional functionality is contained within the [failsafe function](https://github.com/mwalsh161/CommandCenter/blob/master/dbquit_disabled.m "Repo Location").

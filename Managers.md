@@ -1,5 +1,3 @@
-# Managers
-
 This page will discuss how managers are constructed, and their job description.
 ### Contents
 - [Manager Container](#manager-container)
@@ -21,7 +19,7 @@ The definition of the manager container lives at [+Base/ManagerContainer.m](http
 ## Shared Properties
 
 ## Shared Methods
-
+### Inactive
 
 ## DB Manager
 
