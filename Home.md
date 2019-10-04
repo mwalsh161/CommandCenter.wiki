@@ -7,16 +7,16 @@ There is a slack team dedicated to providing help and discussion with any aspect
 ## Suggested Order to Read
 - CommandCenter Basics
    1. [This document](#using-commandcenter)
-   1. [Using Command Center](using-command-center)
-   1. [Modules](modules)
-   1. [Managers](managers)
-   1. [Prefs](prefs)
+   2. [Using Command Center](using-command-center)
+   3. [Modules](modules)
+   4. [Managers](managers)
+   5. [Prefs](prefs)
 - Additional Resources/Features
    1. [Pulse Sequences](pulse-sequences)
-   1. [QR Reader](qr-reader)
-   1. [Smart Sample](smart-sample)
-   1. [Smart Image](smart-image)
-   1. [Tutorial](tutorial-1) to build an experiment.
+   2. [QR Reader](qr-reader)
+   3. [Smart Sample](smart-sample)
+   4. [Smart Image](smart-image)
+   5. [Tutorial](tutorial-experiment) to build an experiment.
 
 ## Using CommandCenter
 Hopefully the use is quite intuitive, but you can find a [short guide](Using-Command-Center) walking you through the various menus and controls. This won't cover use of a particular module. For that, you should reference the wiki page for that module.
