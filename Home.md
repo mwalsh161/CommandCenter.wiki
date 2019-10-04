@@ -31,3 +31,70 @@ a class may inherit properties and methods from other classes (called the superc
     - [**Prefs:**](Modules#prefs) a module can define a set of prefs (which are class properties) that get saved between MATLAB sessions. This is a way to provide persistent memory from reloading modules to rebooting the computer. The way they are used is entirely up to the module.
     - [**Settings:**](Modules#settings) the graphical interface provides two parts to the settings panel. The first part is shared with all modules of a given type (e.g. turning a source on/off) and enforced by the abstract superclass. The rest is dedicated to custom settings declared by the module. These are some set of the module's properties. For the most part, these are exactly the set of prefs.
  - [**Manager:**](Managers) a manager is a class that has the responsibility of providing the link between modules and the CommandCenter graphical interface.
+
+ ## Basic Code Structure and Launching
+ The entry function to launch the GUI is [CommandCenter.m](github.com/mwalsh161/CommandCenter/blob/master/CommandCenter.m "Repo Location") which is a [GUIDE](https://www.mathworks.com/help/matlab/creating_guis/about-the-simple-guide-gui-example.html "MATLAB docs") application that uses CommandCenter.fig as the template.
+ Virtually all functionality is immediately passed off to the various manager classes upon executing `CommandCenter_OpeningFcn(...)` with the exception of a few "File" [menu](using-command-center#menus "Using Command Center Wiki: menus") callbacks.
+
+Below is a block diagram outlining the architecture of the code.
+Each block can be roughly mapped to a class instance.
+Any block directly above another block indicates that the above block has a handle to the lower one.
+Very generally, the orientation also indicates the flow of data - starting with data being generated at the very bottom ["Driver Modules"](modules#databases) and propegating up to, for example, the ["Database Manager"](managers#db-manager "Database Manager Wiki").
+The logger sits along the side and is accessible to any instance in the stack.
+The "CommandCenter" block should be thought of as the entry point or opening function of the software, and is described [below](#the-opening-function "Opening Function Wiki").
+
+ ![CommandCenter structure](static/CC_front.png)
+
+ ### The Opening Function
+This function has the responsibility to:
+1. Build the GUI using MATLAB's GUIDE engine
+2. Intantiate and link the [managers](Managers "Managers Wiki") to the appropraite panels and callbacks.
+3. Instantiate the logging engine.
+4. If a unique key for this distribution hasn't been made, generate one (taking into account MATLAB's random seed generation).
+   - This is a 258 bit random number encoded in base64 (ecluding characters that are not URL safe).
+   - It is used exclusively to identify log files at the central logging server.
+5. Check that you are synced with the most recent `git` branches (and warn you if you aren't).
+6. Prepare the inactivity timer (initialized at 30 minutes).
+7. Assign the `managers` variable in the main workspace to the [ManagerContainer](managers#manager-container "Managers Container Wiki").
+8. Reset the `dbquit` failsafe. See [below](#quitting-debugging "dbquit Wiki") for details.
+
+### Other relevant methods
+- `inactivity(timerH)` is called when the 30 minute timer discussed in the [opening function](the-opening-function) is triggered. See the [below](#inactivity-monitor "Inactivity Monitor Wiki") for more details on this concept.
+- `figure1_SizeChangeFcn(...)` is responsible for keeping the correct positions of various panels as the user changes the figure size.
+- `file_logger_Callback(...)` is called when the user clicks the "Logger Visible" option in the [File menu](using-command-center#file "File Menu Wiki") to toggle the logger's visibility.
+- `git_pull_master_Callback(...)` is the callback to the "Git Pull" [File menu](using-command-center#file "File Menu Wiki") option.
+
+Only the methods that have the bulk of the functionality directly in them are listed.
+The numerous other methods in CommandCenter.m are light wrappers to functionality that is described elswhere (likely in [managers](managers "Managers Wiki")).
+
+## Inactivity Monitor
+The inactivity monitor is an extremely useful tool.
+It is capable of disengaging from servers or signaling the end of use for pieces of equipment that may have been left on either manually or due to the completion of a long experiment.
+The default setting (hardcoded in the the [opening function](#the-opening-function "Opening Function Wiki")) is 30 minutes of inactivity and.
+If you wish to change the timeout duration, it is best to adjust the value stored in the `timeout` property of the [Manager Container](managers#manager-container "Manager Container Wiki").
+
+This monitor is implemented as a MATLAB [timer](https://www.mathworks.com/help/matlab/ref/timer-class.html "MATLAB docs") object. It can be accessed from the [Manager Container's](managers#manager-container "Manager Container Wiki") `handles.inactivity_timer` property. The state of inactivity can be checked by looking at the `inactivity` property of the [Manager Container](managers#manager-container "Manager Container Wiki").
+
+The two places this flag is adjusted are:
+1. The `inactivity` method (see [other relevant methods](#other-relevant-methods)) where it is set to `true`.
+2. The `sandboxed_function` method in the manager superclass (see [managers](Managers "Manager Wiki") for more details.) which sets it to `false`. This is also the method that resets the clock back to the `timeout` property of the [Manager Container](managers#manager-container "Manager Container Wiki") after each call. It is called on _every_ action taken in CommandCenter that leads to interacting with a loaded module.
+
+The actions taken by the inactivity monitor being triggered are:
+- Coming Soon
+
+## Quitting Debugging
+As discussed briefly in the [README](https://github.com/mwalsh161/CommandCenter/blob/master/README.md#debugging "README: debugging"), quitting in the middle of debugging can cause unexpected behavior.
+As such, there is a failsafe in place to prevent the user from accidentally doing this.
+The _failsafe function_ is prepared in the opening function and all additional functionality is contained within the [failsafe function](https://github.com/mwalsh161/CommandCenter/blob/master/dbquit_disabled.m "Repo Location").
+
+The state of the failsafe is controlled by its filename:
+- `Enabled -->` "dbquit.m"
+- `Disabled ->` "dbquit_disabled.m"
+
+Specifically, the opening function "enables" the dbquit failsafe by naming the _failsafe function_ "dbquit.m" such that it overloads MATLAB's builtin `dbquit` (which is also called when pressing the "Quit Debugging" button in MATLAB).
+
+The _failsafe function_ will interrupt the typical `dbquit` operation with a [modal](https://www.mathworks.com/help/matlab/ref/matlab.ui.figure-properties.html "MATLAB docs") dialog notifying the user of the situation and how to override it if absolutely necessary.
+
+When overridden by the user, the _failsafe function_ will rename itself to "dbquit_disabled.m" such that it is no longer shadowing the MATLAB builtin.
+
+A triggered inactivity timer will reset this to be enabled again.

@@ -20,8 +20,8 @@ A shorter intro of this can be found in the repo's [readme](https://github.com/m
 ## Menus
 ### **File**
 - **Load Image in CC:** This will take a file that has been saved by either `Databases.AutoSave`, `Databases.Manual`, or an equivalent module that saves data to the filesystem without modification and load the raw data back into CommandCenter's image panel.
-- **Open Image in New Window:** Identical to the previous option, however instead of loading in CommandCenter's iamge panel, it will open a new [_Smart Image_](Managers#imaging "Imaging Manager Wiki") window.
-- **Camera Calibration:** If there is an active imaging module loaded, this will be enabled. It will go through a process of taking images and asking the user to draw lines between features and specifying their size. Using these lines, a calibration value will be generated. Special action is taken when the imaging device is the same as the stage (e.g. the case of galvos). See [Imaging modules](Modules#imaging "Imaging Modules Wiki") for more details.
+- **Open Image in New Window:** Identical to the previous option, however instead of loading in CommandCenter's iamge panel, it will open a new [_Smart Image_](Managers#imaging-manager "Imaging Manager Wiki") window.
+- **Camera Calibration:** If there is an active imaging module loaded, this will be enabled. It will go through a process of taking images and asking the user to draw lines between features and specifying their size. Using these lines, a calibration value will be generated. Special action is taken when the imaging device is the same as the stage (e.g. the case of galvos). See [Imaging modules](Modules#imaging-manager "Imaging Modules Wiki") for more details.
 - **Color Map:** Control the [colormap](https://www.mathworks.com/help/matlab/ref/colormap.html "MATLAB docs") of captured images.
 
 <img src="static/CC_captures/file_color_map.png" alt="Color Map" width="300"/>
