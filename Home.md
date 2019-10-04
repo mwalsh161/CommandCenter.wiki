@@ -16,6 +16,7 @@ There is a slack team dedicated to providing help and discussion with any aspect
    1. [QR Reader](qr-reader)
    1. [Smart Sample](smart-sample)
    1. [Smart Image](smart-image)
+   1. [Tutorial](tutorial-1) to build an experiment.
 
 ## Using CommandCenter
 Hopefully the use is quite intuitive, but you can find a [short guide](Using-Command-Center) walking you through the various menus and controls. This won't cover use of a particular module. For that, you should reference the wiki page for that module.
