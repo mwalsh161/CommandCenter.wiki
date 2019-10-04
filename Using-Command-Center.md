@@ -1,6 +1,6 @@
 A shorter intro of this can be found in the repo's [readme](https://github.com/mwalsh161/CommandCenter/blob/master/README.md "CommandCenter README.md").
 
-### Contents
+## Contents
 - [Menus](#menus)
     - [File Menu](#file)
     - [Module Menus](#module)
@@ -15,8 +15,8 @@ A shorter intro of this can be found in the repo's [readme](https://github.com/m
     - [Save Settings](#save-settings)
 - [Beyond the CommandCenter GUI](#beyond-the-commandcenter-gui)
 
-## Menus
-### **File**
+# Menus
+## File
 - **Load Image in CC:** This will take a file that has been saved by either `Databases.AutoSave`, `Databases.Manual`, or an equivalent module that saves data to the filesystem without modification and load the raw data back into CommandCenter's image panel.
 - **Open Image in New Window:** Identical to the previous option, however instead of loading in CommandCenter's iamge panel, it will open a new [_Smart Image_](smart-image "Smart Image Wiki") window.
 - **Camera Calibration:** If there is an active imaging module loaded, this will be enabled. It will go through a process of taking images and asking the user to draw lines between features and specifying their size. Using these lines, a calibration value will be generated. Special action is taken when the imaging device is the same as the stage (e.g. the case of galvos). See [Imaging modules](modules#imaging-manager "Imaging Modules Wiki") for more details.
@@ -34,7 +34,7 @@ A shorter intro of this can be found in the repo's [readme](https://github.com/m
 - **Git Pull:** Similar to reset, but also will remove CommandCenter from the MATLAB path (and all subdirectories) then perform a `git pull` before relaunching. Currently only supports pulling the `master` branch. If you were originally on the root path of the repo, you will be moved into a safe folder within the repo during all of this, then returned after finished.
 - **Send Logs:** Immediately send new log entries to the logging server. This is done by default when the inactivity monitor triggers or CommandCenter is closed.
 
-### **Module**
+## Module
 _(Experiments, Stages\*\*, Imaging, Sources, Saving)_
 
 These menus are populated dynamically from the corresponding package in [Modules/+*](https://github.com/mwalsh161/CommandCenter/tree/master/Modules "Repo Location").
@@ -49,7 +49,7 @@ Clicking on a module that is loaded (check marked) will result in unloading it a
 The "Edit" option at the end opens up a UI to modify the loaded stages.
 This is because the ordering of the stages matters ([more info](managers#stage-manager "Stage Manager Wiki")).
 
-### **Path**
+## Path
 The first set of options will be the set of configured paths that have already been created. Clicking on them will execute the instructions to transition the setup to that path.
 
 Assuming paths exist, the other available options are (some might not exist if there are no defined paths yet):
@@ -58,7 +58,7 @@ Assuming paths exist, the other available options are (some might not exist if t
 - **Remove Path/Alias:** Remove an existing path or alias permanently. Note that aliases will **not** be cleaned up even if their target path gets removed!
 - **View All:** Open a viewer to inspect each path/alias and their associated set of instructions.
 
-## Manager Settings
+# Manager Settings
 Long story short, [managers](managers "More Info") are responsible for linking the left panel UI controls to the loaded module methods.
 The manageres also take care of dynamically populating the top menu items.
 
@@ -74,7 +74,7 @@ For example, the _imaging_ manager's settings panel looks like this:
 Values changed are saved when the window is closed.
 To understand what each property does, see the [managers page](managers "Managers Wiki").
 
-## Module Selection
+# Module Selection
 This is quite straight forward. Simply open the appropriate menu at the top of the application and navigate to the appropriate module.
 The description of the [module menus](#module)) describes this process.
 
@@ -86,7 +86,7 @@ For example to load the package `Sources.msquared.SolsTiS`, located at [Modules/
 
 <img src="static/CC_captures/module_packages.png" alt="Module Packages" width="350"/>
 
-## Module Control
+# Module Control
 This section explains the various controls on the side panel.
 - Each [manager](managers "Managers Wiki") (except the "Path" manager) gets their own section.
 - Every manager except the "Experiment" manager is capable of having multiple modules loaded simultaneously.
@@ -97,22 +97,22 @@ This section explains the various controls on the side panel.
 
 <img src="static/CC_captures/imaging_control.png" alt="Module Packages" width="250"/>
 
-### **Stages**
+## Stages
 Coming Soon
 
-### **Imaging**
+## Imaging
 Coming Soon
 
-### **Sources**
+## Sources
 Coming Soon
 
-### **Experiment**
+## Experiment
 Coming Soon
 
-### **Save Settings**
+## Save Settings
 Coming Soon
 
-## Beyond the CommandCenter GUI
+# Beyond the CommandCenter GUI
 The only additional information that I will supply here is how you can interact with CommandCenter from the console.
 While this shouldn't be necessary for most users, it can be handy.
 

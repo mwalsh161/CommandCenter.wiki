@@ -18,17 +18,17 @@ There is a slack team dedicated to providing help and discussion with any aspect
    4. [Smart Image](smart-image)
    5. [Tutorial](tutorial-experiment) to build an experiment.
 
-## Using CommandCenter
+# Using CommandCenter
 Hopefully the use is quite intuitive, but you can find a [short guide](Using-Command-Center) walking you through the various menus and controls. This won't cover use of a particular module. For that, you should reference the wiki page for that module.
 
 While MATLAB is not super OS-dependent for most of its functionality, the graphics engine can be. As such, the GUI only displays well on a Windows. Everything *works* on other OS's, but it will be difficult to interact with the user interface (UI/GUI).
 
-## Background/Terminology
+# Background/Terminology
 CommandCenter is designed to be a modular framework for robust and quick development.
 This section is certainly not necessary for using CommandCenter - it is intended for those interested in developing.
 As such, there are a few underlying components that will be referenced frequently (familiarity with OOP concepts will significantly help):
 
- ### MATLAB (OOP) concepts
+ ## MATLAB (OOP) concepts
  - [**Package:**](https://www.mathworks.com/help/matlab/matlab_oop/scoping-classes-with-packages.html "MATLAB docs")
  a folder that begins with a "`+`" is interpreted as a package which gives everything in that folder its own namespace. For example, a function `foo` inside a folder called `+Modules` will need to be referenced via its package name `Modules.foo`. Packages can be nested.
  - [**Class Folders:**](https://www.mathworks.com/help/matlab/matlab_oop/organizing-classes-in-folders.html "MATLAB docs")
@@ -40,13 +40,13 @@ a class may inherit properties and methods from other classes (called the superc
  - [**Abstract classes:**](https://www.mathworks.com/help/matlab/matlab_oop/abstract-classes-and-interfaces.html "MATLAB docs")
  classes that are designed to be inherited (e.g. superclasses) have the additional ability to define "abstract" properties and/or methods. If a subclass inherits such a superclass it *must* explicitly define those abstract components.
 
- ### Unique to this codebase
+ ## Unique to this codebase
  - [**Module:**](Modules) at its most basic form, a module is a class that is meant to provide control over some aspect of an experiment (e.g. a laser, camera and database/filesystem).
     - [**Prefs:**](Modules#prefs) a module can define a set of [prefs](prefs "Prefs Wiki") (which are class properties) that get saved between MATLAB sessions. This is a way to provide persistent memory from reloading modules to rebooting the computer. The way they are used is entirely up to the module.
     - [**Settings:**](Modules#settings) the graphical interface provides two parts to the settings panel. The first part is shared with all modules of a given type (e.g. turning a source on/off) and enforced by the abstract superclass. The rest is dedicated to custom settings declared by the module. These are some set of the module's properties. For the most part, these are exactly the set of [prefs](prefs "Prefs Wiki").
  - [**Manager:**](Managers) a manager is a class that has the responsibility of providing the link between modules and the CommandCenter graphical interface.
 
- ## Basic Code Structure and Launching
+ # Basic Code Structure and Launching
  The entry function to launch the GUI is [CommandCenter.m](github.com/mwalsh161/CommandCenter/blob/master/CommandCenter.m "Repo Location") which is a [GUIDE](https://www.mathworks.com/help/matlab/creating_guis/about-the-simple-guide-gui-example.html "MATLAB docs") application that uses CommandCenter.fig as the template.
  Virtually all functionality is immediately passed off to the various manager classes upon executing `CommandCenter_OpeningFcn(...)` with the exception of a few "File" [menu](using-command-center#menus "Using Command Center Wiki: menus") callbacks.
 
@@ -59,7 +59,7 @@ The "CommandCenter" block should be thought of as the entry point or opening fun
 
  ![CommandCenter structure](static/CC_front.png)
 
- ### The Opening Function
+ ## The Opening Function
 This function has the responsibility to:
 1. Build the GUI using MATLAB's GUIDE engine
 2. Intantiate and link the [managers](Managers "Managers Wiki") to the appropraite panels and callbacks.
@@ -72,7 +72,7 @@ This function has the responsibility to:
 7. Assign the `managers` variable in the main workspace to the [ManagerContainer](managers#manager-container "Managers Container Wiki").
 8. Reset the `dbquit` failsafe. See [below](#quit-debugging-failsafe "dbquit Wiki") for details.
 
-### Other relevant methods
+## Other relevant methods
 - `inactivity(timerH)` is called when the 30 minute timer discussed in the [opening function](the-opening-function) is triggered. See the [below](#inactivity-monitor "Inactivity Monitor Wiki") for more details on this concept.
 - `figure1_SizeChangeFcn(...)` is responsible for keeping the correct positions of various panels as the user changes the figure size.
 - `file_logger_Callback(...)` is called when the user clicks the "Logger Visible" option in the [File menu](using-command-center#file "File Menu Wiki") to toggle the logger's visibility.
@@ -81,7 +81,7 @@ This function has the responsibility to:
 Only the methods that have the bulk of the functionality directly in them are listed.
 The numerous other methods in CommandCenter.m are light wrappers to functionality that is described elswhere (likely in [managers](managers "Managers Wiki")).
 
-## Inactivity Monitor
+# Inactivity Monitor
 The inactivity monitor is an extremely useful tool.
 It is capable of disengaging from servers or signaling the end of use for pieces of equipment that may have been left on either manually or due to the completion of a long experiment.
 The default setting (hardcoded in the the [opening function](#the-opening-function "Opening Function Wiki")) is 30 minutes of inactivity and.
@@ -99,7 +99,7 @@ The actions taken by the inactivity monitor being triggered are:
 - Send new log messages to the central logging server.
 - Displaying a [modal](https://www.mathworks.com/help/matlab/ref/matlab.ui.figure-properties.html "MATLAB docs") dialog to the user of all actions taken (including those returned by managers.)
 
-## Quit Debugging Failsafe
+# Quit Debugging Failsafe
 As discussed briefly in the [README](https://github.com/mwalsh161/CommandCenter/blob/master/README.md#debugging "README: debugging"), quitting in the middle of debugging can cause unexpected behavior.
 As such, there is a failsafe in place to prevent the user from accidentally doing this.
 The _failsafe function_ is prepared in the opening function and all additional functionality is contained within the [failsafe function](https://github.com/mwalsh161/CommandCenter/blob/master/dbquit_disabled.m "Repo Location").
