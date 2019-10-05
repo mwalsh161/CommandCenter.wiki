@@ -12,7 +12,8 @@ It will also outline the necessary components for each _type_ of module (abstrac
 - [Prefs](#prefs)
 - [Settings](#settings)
 - [Module Singleton Behavior](#module-singleton-behavior)
-- [Common Methods and Properties](#common-methods-and-properties) (e.g. superclass hierarchy)
+- [Common Methods,  Properties, and Events](#common-methods,-properties,-and-events) (e.g. superclass hierarchy)
+    - [Module Patterns](#module-pattern)
 - [Specific Methods and Properties](#specific-methods-and-properties) (of all _types_ enumerated above)
 
 Individual module pages are meant to be up to date with the [dev](https://github.com/mwalsh161/CommandCenter/tree/dev "repo") branch.
@@ -27,7 +28,7 @@ There are three special properties that CommandCenter looks for:
 
 Prefs are stored to persistent memory when the module gets destroyed.
 
-They can be reloaded into the object by calling the `[...] = obj.loadPrefs(...)` method (see [below](#common-methods-and-properties) for details) of the module which is usually done in the constructor.
+They can be reloaded into the object by calling the `[...] = obj.loadPrefs(...)` method (see [below](#common-methods,-properties,-and-events) for details) of the module which is usually done in the constructor.
 For example, a class that has the following properties blocks would be defining two prefs: "my_explicit_double" and "my_implicit_double" (see [prefs](prefs "Prefs Wiki") as to why `SetObservable` and `GetObservable` flags are set):
 ```matlab
 properties(SetObservable,GetObservable)
@@ -79,10 +80,10 @@ A faint white line separates default and custom module settings.
 Typically:
 - They are editable or readonly
 - Any property that is implicitly or explicitly supported as a [pref](prefs "Prefs Wiki").
-- By default they are **all** properties that are prefs. This makes sense because `prefs` are the dynamic (not hardcoded) part of a module. This set of properties is extended to include any property defined as a class-based pref.
+- By default they are **all** properties that are prefs. This makes sense because `prefs` are the dynamic (not hard-coded) part of a module. This set of properties is extended to include any property defined as a class-based pref.
 - If `show_prefs` is defined, they are exactly that set of properties.
 
-This is the description of the default behavior for the module's `obj.get_settings()` method. See [common methods](#common-methods-and-properties) for more details. However, this can obviously be overloaded if desired (although I think it is flexible enough with properties that it wouldn't make sense to do so).
+This is the description of the default behavior for the module's `obj.get_settings()` method. See [common methods](#common-methods,-properties,-and-events) for more details. However, this can obviously be overloaded if desired (although I think it is flexible enough with properties that it wouldn't make sense to do so).
 
 # Module Singleton Behavior
 The [singleton](https://github.com/mwalsh161/CommandCenter/blob/master/%2BBase/Singleton.m "Repo Location") class is the first class inherited by any module.
@@ -108,7 +109,79 @@ whereas a non-singleton implementation would result in two separate instances:
 >> Source On: 1, 0  % my_laser2 is wrong!
 ```
 
-# Common Methods and Properties
+# Common Methods, Properties, and Events
+The superclass hierarchy is as follows:
+
+[handle](https://www.mathworks.com/help/matlab/handle-classes.html "MATLAB docs")
+<-
+[Base.Singleton](https://github.com/mwalsh161/CommandCenter/blob/master/%2BBase/Singleton.m "Repo Location")
+<- [Base.Module](https://github.com/mwalsh161/CommandCenter/blob/master/%2BBase/Module.m "Repo Location")
+<- [Modules.*](https://github.com/mwalsh161/CommandCenter/tree/master/%2BModules "Repo Location")
+<- [_Module Type_].[_Module Name_]
+
+Only methods/properties accessible by the module are discussed (public/protected).
+The prefix is simply to show you where they are defined.
+From the perspective of the module, these are all inherited (with an exception to constructors and destructors).
+
+### Properties
+ - `Base.Singleton.singleton_id`:
+ Intended to be used by a module's `instance` method to determine if a new instance should be created.
+ This is currently only useful for Driver modules since they can accept input (one class can represent more than one physical piece of equipment identified by an input parameter like IP address, for example).
+ - `Base.Module.logger`:
+
+### Events
+ - `Base.Module.update_settings`:
+
+### Methods
+ - `Base.Singleton.instance` (Abstract, Static):
+ This method must be defined for _each_ module created because of how MATLAB's [mlock](https://www.mathworks.com/help/matlab/ref/mlock.html "MATLAB docs") method works.
+ The purpose of this method is to store existing instances and check `singleton_id` to determine if a new instance needs to be created.
+ Assuming a module called `Module`, two example `instance` method implementations are:
+ ```matlab
+function obj = instance(id)
+    mlock; % Keep all Objects in memory
+    persistent Objects % Objects persists between function calls
+    if isempty(Objects)
+        Objects = Module.empty(1,0);
+    end
+    % Cycle through existing instances to see if they satisfy input
+    for i = 1:numel(Objects)
+        if isvalid(Objects(i)) && isequal(id, Objects(i).singleton_id)
+            obj = Objects(i);
+            return
+        end
+    end
+    % If none of them do, create a new one and store it
+    obj = Module(id);
+    obj.singleton_id = id;
+    Objects(end+1) = obj;
+end
+
+function obj = instance()
+    mlock; % Only to keep the only instance in memory
+    persistent Object % Object persists between function calls
+    if isempty(Object) || ~isvalid(Object)
+        Object = Module();
+    end
+    obj = Object;
+end
+ ```
+ - `Base.Singleton.Singleton` (constructor): Assert the module is written "safely" and has been properly called.
+    - Ensure called from the `instance` method.
+    - Ensure privileges of the module's constructor are private or protected.
+    - Ensure the `instance` method locked the object in memory.
+ - `Base.Singleton.delete`: This unlocks the class that should have been locked in the `instance` method.
+ - `Base.Module.Module` (constructor): 
+ - `Base.Module.delete`:
+ - `Base.Module.prefs2struct`:
+ - `Base.Module.loadPrefs`:
+ - `Base.Module.inactive`:
+ - `Base.Module.get_settings`:
+ - `Base.Module.settings`:
+
+## Module Pattern
+This section is intended to cover a few additional patterns that are defined in `Base.Module` (not including the inherited [singleton patterns](#module-singleton-behavior "singleton behavior")).
+
 Coming Soon
 
 # Specific  Methods and Properties

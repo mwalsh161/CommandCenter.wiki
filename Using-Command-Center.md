@@ -18,7 +18,7 @@ A shorter intro of this can be found in the repo's [readme](https://github.com/m
 # Menus
 ## File
 - **Load Image in CC:** This will take a file that has been saved by either `Databases.AutoSave`, `Databases.Manual`, or an equivalent module that saves data to the filesystem without modification and load the raw data back into CommandCenter's image panel.
-- **Open Image in New Window:** Identical to the previous option, however instead of loading in CommandCenter's iamge panel, it will open a new [_Smart Image_](smart-image "Smart Image Wiki") window.
+- **Open Image in New Window:** Identical to the previous option, however instead of loading in CommandCenter's image panel, it will open a new [_Smart Image_](smart-image "Smart Image Wiki") window.
 - **Camera Calibration:** If there is an active imaging module loaded, this will be enabled. It will go through a process of taking images and asking the user to draw lines between features and specifying their size. Using these lines, a calibration value will be generated. Special action is taken when the imaging device is the same as the stage (e.g. the case of galvos). See [Imaging modules](modules#imaging-manager "Imaging Modules Wiki") for more details.
 - **Color Map:** Control the [colormap](https://www.mathworks.com/help/matlab/ref/colormap.html "MATLAB docs") of captured images.
 
@@ -60,9 +60,9 @@ Assuming paths exist, the other available options are (some might not exist if t
 
 # Manager Settings
 Long story short, [managers](managers "More Info") are responsible for linking the left panel UI controls to the loaded module methods.
-The manageres also take care of dynamically populating the top menu items.
+The managers also take care of dynamically populating the top menu items.
 
-Managers have their own (limitted) set of preferences that can be accessed through the file menu:
+Managers have their own (limited) set of preferences that can be accessed through the file menu:
 
 <img src="static/CC_captures/file_manager_settings.png" alt="Manager Settings" width="350"/>
 

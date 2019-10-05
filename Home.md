@@ -53,7 +53,7 @@ a class may inherit properties and methods from other classes (called the superc
 Below is a block diagram outlining the architecture of the code.
 Each block can be roughly mapped to a class instance.
 Any block directly above another block indicates that the above block has a handle to the lower one.
-Very generally, the orientation also indicates the flow of data - starting with data being generated at the very bottom ["Driver Modules"](modules#databases) and propegating up to, for example, the ["Database Manager"](managers#db-manager "Database Manager Wiki").
+Very generally, the orientation also indicates the flow of data - starting with data being generated at the very bottom ["Driver Modules"](modules#databases) and propagating up to, for example, the ["Database Manager"](managers#db-manager "Database Manager Wiki").
 The logger sits along the side and is accessible to any instance in the stack.
 The "CommandCenter" block should be thought of as the entry point or opening function of the software, and is described [below](#the-opening-function "Opening Function Wiki").
 
@@ -62,7 +62,7 @@ The "CommandCenter" block should be thought of as the entry point or opening fun
  ## The Opening Function
 This function has the responsibility to:
 1. Build the GUI using MATLAB's GUIDE engine
-2. Intantiate and link the [managers](Managers "Managers Wiki") to the appropraite panels and callbacks.
+2. Instantiate and link the [managers](Managers "Managers Wiki") to the appropriate panels and callbacks.
 3. Instantiate the logging engine.
 4. If a unique key for this distribution hasn't been made, generate one (taking into account MATLAB's random seed generation).
    - This is a 258 bit random number encoded in base64 (ecluding characters that are not URL safe).
@@ -79,12 +79,12 @@ This function has the responsibility to:
 - `git_pull_master_Callback(...)` is the callback to the "Git Pull" [File menu](using-command-center#file "File Menu Wiki") option.
 
 Only the methods that have the bulk of the functionality directly in them are listed.
-The numerous other methods in CommandCenter.m are light wrappers to functionality that is described elswhere (likely in [managers](managers "Managers Wiki")).
+The numerous other methods in CommandCenter.m are light wrappers to functionality that is described elsewhere (likely in [managers](managers "Managers Wiki")).
 
 # Inactivity Monitor
 The inactivity monitor is an extremely useful tool.
 It is capable of disengaging from servers or signaling the end of use for pieces of equipment that may have been left on either manually or due to the completion of a long experiment.
-The default setting (hardcoded in the the [opening function](#the-opening-function "Opening Function Wiki")) is 30 minutes of inactivity and.
+The default setting (hard-coded in the the [opening function](#the-opening-function "Opening Function Wiki")) is 30 minutes of inactivity and.
 If you wish to change the timeout duration, it is best to adjust the value stored in the `timeout` property of the [Manager Container](managers#manager-container "Manager Container Wiki").
 
 This monitor is implemented as a MATLAB [timer](https://www.mathworks.com/help/matlab/ref/timer-class.html "MATLAB docs") object. It can be accessed from the [Manager Container's](managers#manager-container "Manager Container Wiki") `handles.inactivity_timer` property. The state of inactivity can be checked by looking at the `inactivity` property of the [Manager Container](managers#manager-container "Manager Container Wiki").
@@ -132,7 +132,7 @@ I will outline some relevant files as well.
       |   ├── SmartImage.m        # SmartImage class
       |   ├── SmartSample.m       # SmartSample class
       │   └── ...
-      ├── +Modules                # Module abstract defintions
+      ├── +Modules                # Module abstract definitions
       │   ├── Database.m          # Database/saving module superclass
       │   ├── Driver.m            # Driver module superclass
       │   ├── Experiment.m        # Experiment module superclass
