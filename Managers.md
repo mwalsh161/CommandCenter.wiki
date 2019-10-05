@@ -18,21 +18,30 @@ The managers subclasses live in [Modules/Managers/](https://github.com/mwalsh161
 The definition of the manager container lives at [+Base/ManagerContainer.m](https://github.com/mwalsh161/CommandCenter/blob/master/%2BBase/ManagerContainer.m "Repo Location").
 
 # Shared Properties
+Coming Soon
 
 # Shared Methods
+Coming Soon
 ## Inactive
+Coming Soon
 
 # Specific Methods and Properties
 ## DB Manager
+Coming Soon
 
 ## Experiment Manager
+Coming Soon
 
 ## Imaging Manager
 - SmartImage
 
+Coming Soon
+
 ## Path Manager
+Coming Soon
 
 ## Sources Manager
+Coming Soon
 
 ## Stage Manager
-
+Coming Soon
