@@ -77,6 +77,13 @@ This function has the responsibility to:
 - `figure1_SizeChangeFcn(...)` is responsible for keeping the correct positions of various panels as the user changes the figure size.
 - `file_logger_Callback(...)` is called when the user clicks the "Logger Visible" option in the [File menu](using-command-center#file "File Menu Wiki") to toggle the logger's visibility.
 - `git_pull_master_Callback(...)` is the callback to the "Git Pull" [File menu](using-command-center#file "File Menu Wiki") option.
+- `figure1_CloseRequestFcn(...)` cleans up everything that happened during CommandCenter's instantiation.
+    - Deletes all managers (see [managers](managers#shared-methods) to see what this entails).
+    - Deletes any leftover modules (frequently drivers that weren't cleaned up).
+During module instantiation, the modules add themself to a master list, and remove themselves upon destruction (see [modules](modules#methods)).
+    - Cleans up inactivity timer.
+    - Sends new logs to the central logging server.
+    - Disables the dbquit override.
 
 Only the methods that have the bulk of the functionality directly in them are listed.
 The numerous other methods in CommandCenter.m are light wrappers to functionality that is described elsewhere (likely in [managers](managers "Managers Wiki")).
