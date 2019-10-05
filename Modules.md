@@ -73,9 +73,9 @@ There are a few exceptions such as other modules (again, see the [prefs page](pr
 Settings are the set of properties that a module would like to be displayed to the user in the GUI.
 They appear under the default settings for that _type_ of module in that module's panel.
 In the below image, the first setting defined by the "Camera" module is "binning".
-A faint white line separates default and custom module settings.
+A faint white line separates default and custom module settings (black arrow).
 
-<img src="static/CC_captures/imaging_control.png" alt="Module Packages" width="250"/>
+<img src="static/CC_Captures/imaging_control.png" alt="Module Packages" width="250"/>
 
 Typically:
 - They are editable or readonly
@@ -139,7 +139,7 @@ From the perspective of the module, these are all inherited (with an exception t
  Assuming a module called `Module`, two example `instance` method implementations are:
  ```matlab
 function obj = instance(id)
-    mlock; % Keep all Objects in memory
+    mlock;             % Keep all Objects in memory
     persistent Objects % Objects persists between function calls
     if isempty(Objects)
         Objects = Module.empty(1,0);
@@ -158,7 +158,7 @@ function obj = instance(id)
 end
 
 function obj = instance()
-    mlock; % Only to keep the only instance in memory
+    mlock;            % Only to keep the only instance in memory
     persistent Object % Object persists between function calls
     if isempty(Object) || ~isvalid(Object)
         Object = Module();
