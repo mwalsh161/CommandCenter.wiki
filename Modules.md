@@ -12,7 +12,7 @@ It will also outline the necessary components for each _type_ of module (abstrac
 - [Prefs](#prefs)
 - [Settings](#settings)
 - [Module Singleton Behavior](#module-singleton-behavior)
-- [Common Methods,  Properties, and Events](#common-methods,-properties,-and-events) (e.g. superclass hierarchy)
+- [Common Methods,  Properties, and Events](#common-methods-properties-and-events) (e.g. superclass hierarchy)
     - [Module Patterns](#module-pattern)
 - [Specific Methods and Properties](#specific-methods-and-properties) (of all _types_ enumerated above)
 
@@ -28,7 +28,7 @@ There are three special properties that CommandCenter looks for:
 
 Prefs are stored to persistent memory when the module gets destroyed.
 
-They can be reloaded into the object by calling the `[...] = obj.loadPrefs(...)` method (see [below](#common-methods,-properties,-and-events) for details) of the module which is usually done in the constructor.
+They can be reloaded into the object by calling the `[...] = obj.loadPrefs(...)` method (see [below](#common-methods-properties-and-events) for details) of the module which is usually done in the constructor.
 For example, a class that has the following properties blocks would be defining two prefs: "my_explicit_double" and "my_implicit_double" (see [prefs](prefs "Prefs Wiki") as to why `SetObservable` and `GetObservable` flags are set):
 ```matlab
 properties(SetObservable,GetObservable)
@@ -83,7 +83,7 @@ Typically:
 - By default they are **all** properties that are prefs. This makes sense because `prefs` are the dynamic (not hard-coded) part of a module. This set of properties is extended to include any property defined as a class-based pref.
 - If `show_prefs` is defined, they are exactly that set of properties.
 
-This is the description of the default behavior for the module's `obj.get_settings()` method. See [common methods](#common-methods,-properties,-and-events) for more details. However, this can obviously be overloaded if desired (although I think it is flexible enough with properties that it wouldn't make sense to do so).
+This is the description of the default behavior for the module's `obj.get_settings()` method. See [common methods](#common-methods-properties-and-events) for more details. However, this can obviously be overloaded if desired (although I think it is flexible enough with properties that it wouldn't make sense to do so).
 
 # Module Singleton Behavior
 The [singleton](https://github.com/mwalsh161/CommandCenter/blob/master/%2BBase/Singleton.m "Repo Location") class is the first class inherited by any module.
