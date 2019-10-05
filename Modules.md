@@ -28,7 +28,7 @@ There are three special properties that CommandCenter looks for:
 Prefs are stored to persistent memory when the module gets destroyed.
 
 They can be reloaded into the object by calling the `[...] = obj.loadPrefs(...)` method (see [below](#common-methods-and-properties) for details) of the module which is usually done in the constructor.
-For example, a class that has the following properties blocks would be defining two prefs ("my_explicit_double" and "my_implicit_double"):
+For example, a class that has the following properties blocks would be defining two prefs: "my_explicit_double" and "my_implicit_double" (see [prefs](prefs "Prefs Wiki") as to why `SetObservable` and `GetObservable` flags are set):
 ```matlab
 properties(SetObservable,GetObservable)
     my_explicit_double = Prefs.Double(5,'min',0,'max',13);
@@ -41,14 +41,12 @@ end
 
 To make sure these get loaded back to the object upon instantiation, the constructor may look something like this (see [module singleton behavior](#module-singleton-behavior) as to why `Access=private` for constructors):
 ```matlab
-functions(Access=private)
-    obj = my_module()
+methods(Access=private)
+    function obj = my_module()
         obj.loadPrefs();
     end
 end
 ```
-
-For details as to why the property block flags are set that way, see the [prefs page](prefs "Prefs Wiki").
 
 To finish an example of what behavior this will result in, imagine the following block of code (specific call syntax is explained in [module singleton behavior](#module-singleton-behavior)):
 ```matlab
