@@ -120,6 +120,7 @@ A triggered inactivity timer will reset this to be enabled again.
 I will outline some relevant files as well.
 
       CommandCenter
+      ├── CommandCenter.m         # Entry function
       ├── +Base                   # Core files for CommandCenter functioning
       │   ├── QR                  # QR reader class
       │   │   └── ...
@@ -165,7 +166,6 @@ I will outline some relevant files as well.
       │       └── ...
       ├── overload_builtin        # Overloaded functions for MATLAB version compatibility
       │   └── ...
-      ├── CommandCenter.m         # Entry function
       └── ...
 
 \*[Module Server](https://github.com/mwalsh161/ModuleServer)
