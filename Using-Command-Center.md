@@ -131,7 +131,7 @@ Note the mapping of properties in `managers` to manager objects (and their assoc
 - Imaging -> ImagingManager (Imaging Menu)
 
 So, for example to get active module for the "Sources" manager, you would execute:
-```
+```matlab
 my_active_source = managers.Sources.active_module;
 ```
 

@@ -115,3 +115,57 @@ The _failsafe function_ will interrupt the typical `dbquit` operation with a [mo
 When overridden by the user, the _failsafe function_ will rename itself to "dbquit_disabled.m" such that it is no longer shadowing the MATLAB builtin.
 
 A triggered inactivity timer will reset this to be enabled again.
+
+# Folder Structure
+I will outline some relevant files as well.
+
+      CommandCenter
+      ├── +Base                   # Core files for CommandCenter functioning
+      │   ├── QR                  # QR reader class
+      │   │   └── ...
+      │   ├── Manager.m           # Manager superclass
+      │   ├── ManagerContainer.m
+      │   ├── Module.m            # Module superclass
+      |   ├── pref.m              # Pref superclass
+      |   ├── input.m             # Pref input superclass
+      |   ├── SmartImage.m        # SmartImage class
+      |   ├── SmartSample.m       # SmartSample class
+      │   └── ...
+      ├── +Modules                # Module abstract defintions
+      │   ├── Database.m          # Database/saving module superclass
+      │   ├── Driver.m            # Driver module superclass
+      │   ├── Experiment.m        # Experiment module superclass
+      │   ├── Imaging.m           # Imaging module superclass
+      |   ├── Source.m            # Source module superclass
+      |   ├── Stage.m             # Stage module superclass
+      │   └── ...
+      ├── +Prefs                  # Location of Pref classes
+      │   ├── +Inputs             # Location of Input classes used by prefs
+      │   │   └── ...
+      │   └── ...
+      ├── HelperFunctions         # Generic tools (e.g. plotting, analysis, etc.)
+      │   ├── PulseSequence       # Classes for building PulseSequence tree
+      │   │   └── ...
+      │   ├── hwserver.m          # Client for Module Server*
+      │   └── ...
+      ├── Modules                 # Location of all implemented module classes
+      │   ├── +Databases          # Database modules
+      │   │   └── ...
+      │   ├── +Drivers            # Driver modules
+      │   │   └── ...
+      │   ├── +Experiments        # Experiment modules
+      │   │   └── ...
+      │   ├── +Imaging            # Imaging modules
+      │   │   └── ...
+      │   ├── +Sources            # Source modules
+      │   │   └── ...
+      │   ├── +Stages             # Stage modules
+      │   │   └── ...
+      │   └── Managers            # Location of implemented manager classes
+      │       └── ...
+      ├── overload_builtin        # Overloaded functions for MATLAB version compatibility
+      │   └── ...
+      ├── CommandCenter.m         # Entry function
+      └── ...
+
+\*[Module Server](https://github.com/mwalsh161/ModuleServer)

@@ -29,7 +29,7 @@ Prefs are stored to persistent memory when the module gets destroyed.
 
 They can be reloaded into the object by calling the `[...] = obj.loadPrefs(...)` method (see [below](#common-methods-and-properties) for details) of the module which is usually done in the constructor.
 For example, a class that has the following properties blocks would be defining two prefs ("my_explicit_double" and "my_implicit_double"):
-```
+```matlab
 properties(SetObservable,GetObservable)
     my_explicit_double = Prefs.Double(5,'min',0,'max',13);
     my_implicit_double = 3;
@@ -40,7 +40,7 @@ end
 ```
 
 To make sure these get loaded back to the object upon instantiation, the constructor may look something like this (see [module singleton behavior](#module-singleton-behavior) as to why `Access=private` for constructors):
-```
+```matlab
 functions(Access=private)
     obj = my_module()
         obj.loadPrefs();
@@ -51,7 +51,7 @@ end
 For details as to why the property block flags are set that way, see the [prefs page](prefs "Prefs Wiki").
 
 To finish an example of what behavior this will result in, imagine the following block of code (specific call syntax is explained in [module singleton behavior](#module-singleton-behavior)):
-```
+```matlab
 mod = my_module.singleton();
 fprintf('%i, %i\n',mod.my_explicit_double, mod.my_implicit_double);
 mod.my_explicit_double = 10;
@@ -62,7 +62,7 @@ mod = my_module.singleton();
 fprintf('%i, %i\n',mod.my_explicit_double, mod.my_implicit_double);
 ```
 This would produce the following output:
-```
+```matlab
 >> 5, 3
 >> 10, -2301
 ```
@@ -92,7 +92,7 @@ It has a fairly straightforward job: ensure that instances that belong to the "s
 This is important to avoid a situation where two instances are attempting to represent the state of a single piece of hardware.
 This could result in one of the instances updating it, and the other not knowing, resulting in the other having an outdated picture of the world.
 For example (assuming the laser starts off):
-```
+```matlab
 my_laser = Sources.my_laser.instance();
 my_laser2 = Sources.my_laser.instance();
 fprintf('Source On: %i, %i\n', my_laser.source_on, my_laser2.source_on);
@@ -100,12 +100,12 @@ my_laser.on;
 fprintf('Source On: %i, %i\n', my_laser.source_on, my_laser2.source_on);
 ```
 The singleton class will make the following output:
-```
+```matlab
 >> Source On: 0, 0
 >> Source On: 1, 1
 ```
 whereas a non-singleton implementation would result in two separate instances:
-```
+```matlab
 >> Source On: 0, 0
 >> Source On: 1, 0  % my_laser2 is wrong!
 ```
