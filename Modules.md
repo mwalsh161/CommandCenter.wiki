@@ -112,12 +112,21 @@ whereas a non-singleton implementation would result in two separate instances:
 # Common Methods, Properties, and Events
 The superclass hierarchy is as follows:
 
+         handle             handle
+           │                  │
+      Base.Singleton   Base.pref_handler
+           └─────────┬───────┘
+                Base.Module
+                     │
+                Module.[TYPE]
+                     │
+             [TYPE].[MODULE NAME]
+
 [handle](https://www.mathworks.com/help/matlab/handle-classes.html "MATLAB docs")
-<-
-[Base.Singleton](https://github.com/mwalsh161/CommandCenter/blob/master/%2BBase/Singleton.m "Repo Location")
-<- [Base.Module](https://github.com/mwalsh161/CommandCenter/blob/master/%2BBase/Module.m "Repo Location")
-<- [Modules.*](https://github.com/mwalsh161/CommandCenter/tree/master/%2BModules "Repo Location")
-<- [_Module Type_].[_Module Name_]
+• [Base.Singleton](https://github.com/mwalsh161/CommandCenter/blob/master/%2BBase/Singleton.m "Repo Location")
+• [Base.pref_handler](https://github.com/mwalsh161/CommandCenter/blob/dev/%2BBase/pref_handler.m "Repo Location")
+• [Base.Module](https://github.com/mwalsh161/CommandCenter/blob/master/%2BBase/Module.m "Repo Location")
+• [Modules.*](https://github.com/mwalsh161/CommandCenter/tree/master/%2BModules "Repo Location")
 
 Only methods/properties accessible by the module are discussed (public/protected).
 The prefix is simply to show you where they are defined.
