@@ -171,13 +171,31 @@ end
     - Ensure privileges of the module's constructor are private or protected.
     - Ensure the `instance` method locked the object in memory.
  - `Base.Singleton.delete`: This unlocks the class that should have been locked in the `instance` method.
- - `Base.Module.Module` (constructor): 
- - `Base.Module.delete`:
- - `Base.Module.prefs2struct`:
- - `Base.Module.loadPrefs`:
- - `Base.Module.inactive`:
- - `Base.Module.get_settings`:
- - `Base.Module.settings`:
+ - `Base.Module.Module` (constructor): The module constructor does a few things behind the scenes to keep things running as one would expect.
+    - Generates a namespace to save the (prefs)[#prefs].
+    - Prepares the logger (to console if instantiated without the rest of CommandCenter)
+    - Attaches listeners to clean up properties that have a module is their value for when that module gets deleted (see [module patterns](#module-patterns) for more explanation).
+    - Cycles through all properties to re-construct any modules declared as a default. This is necessary because MATLAB only executes the default properties once (see [MATLAB help](https://www.mathworks.com/help/matlab/matlab_oop/specifying-properties.html#brqy3km-10 "MATLAB docs")).
+    - Adds itself to CommandCenter's [list](home#other-relevant-methods "CommandCenter methods") of all instantiated modules.
+ - `Base.Module.delete`: Cleans up the module's footprint and saves prefs.
+    - Saves prefs
+    - Cleans up listeners to module's destruction event for modules assigned to properties.
+    - Cleans up itself from CommandCenter's [list](home#other-relevant-methods "CommandCenter methods") of instantiated modules.
+ - `datastruct = Base.Module.prefs2struct([datastruct])`: Turns all properties that are [prefs](#prefs) into fields of a struct. If a struct is given as input, instead of starting with a new struct, these properties are appended as fields in the given struct.
+ - `[warnings] = Base.Module.loadPrefs(['include'|'-exclude'])`: With no inputs or outputs requested, this will load all prefs into the object's properties.
+All errors during this process are thrown as warnings.
+If an output variable is requested, the errors are _instead_ returned in a struct. Their corresponding field is the name of the pref in which the error occurred.
+If inputs are specified as property names, only those will be the ones that are loaded.
+If these inputs have a '-' prefix, those properties will be excluded (e.g. `obj.loadPrefs('-pref1','-pref2');` will exclude `obj.pref1` and `obj.pref2` from being loaded; whereas `obj.loadPrefs('pref1','pref2');` will result in only `obj.pref1` and `obj.pref2` being loaded).
+ - `tasks = Base.Module.inactive()`: This method is called by the manager when the [inactivity timer](home#inactivity-monitor) has triggered.
+It should take the appropriate action and return a char array describing to the user what action took place.
+ - `settings = Base.Module.get_settings()`: This is called by the default `Base.Module.settings` to retrieve the name of properties to be treated as settings.
+The default behavior is described in [settings](#settings).
+ - `Base.Module.settings(panelH, pad, margin)`: The method responsible for building the module's custom settings.
+The inputs are the handle to the panel to place everything, the padding in pixels that should be used between settings and the margin specified as a 1x2 ([left, right]) double.
+This should iterate through the sequence of calls outlined in [Prefs](prefs "Prefs Wiki") to build the UI.
+It can retrieve a property's pref class by calling `mp = obj.get_meta_pref('pref1');`.
+
 
 ## Module Pattern
 This section is intended to cover a few additional patterns that are defined in `Base.Module` (not including the inherited [singleton patterns](#module-singleton-behavior "singleton behavior")).
