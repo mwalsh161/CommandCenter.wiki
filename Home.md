@@ -17,9 +17,9 @@ There is a slack team dedicated to providing help and discussion with any aspect
    3. [Smart Sample](smart-sample)
    4. [Smart Image](smart-image)
    5. [Selected Modules](selected-modules)
-        - [NIDAQ Driver](selected-modules#drivers.nidaq)
-        - [SmartSample Experiments](selected-modules#Experiments.smartsample)
-        - [Auto Experiments](selected-modules#Experiments.atuoexperiment)
+        - [NIDAQ Driver](selected-modules#driversnidaq)
+        - [SmartSample Experiments](selected-modules#experimentssmartsample)
+        - [Auto Experiments](selected-modules#experimentsatuoexperiment)
         - ...many more...
    6. [Tutorial](tutorial-experiment) to build an experiment
 
