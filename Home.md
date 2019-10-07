@@ -19,7 +19,7 @@ There is a slack team dedicated to providing help and discussion with any aspect
    5. [Selected Modules](selected-modules)
         - [NIDAQ Driver](selected-modules#driversnidaq)
         - [SmartSample Experiments](selected-modules#experimentssmartsample)
-        - [Auto Experiments](selected-modules#experimentsatuoexperiment)
+        - [Auto Experiments](selected-modules#experimentsautoexperiment)
         - ...many more...
    6. [Tutorial](tutorial-experiment) to build an experiment
 
