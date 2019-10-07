@@ -95,7 +95,7 @@ This section explains the various controls on the side panel.
 - The length of the panel can be adjusted by dragging the bottom of the panel as indicated by the <font color="#CCB14C">gold</font> region below.
 - Under the ROI setting (above the binning field) there is a faint white line the delineates the end of the common controls for that [type of module](Modules "Modules Wiki") and the custom [settings/preferences](Modules#prefs "Prefs Wiki") defined for the particular active module.
 
-<img src="static/CC_captures/imaging_control.png" alt="Module Packages" width="250"/>
+<img src="static/CC_captures/imaging_control.png" alt="Module Control Panel" width="250"/>
 
 ## Stages
 Coming Soon
