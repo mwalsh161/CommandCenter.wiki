@@ -75,7 +75,7 @@ They appear under the default settings for that _type_ of module in that module'
 In the below image, the first setting defined by the "Camera" module is "binning".
 A faint white line separates default and custom module settings (black arrow).
 
-<img src="static/CC_Captures/imaging_control.png" alt="Module Packages" width="250"/>
+<img src="static/CC_captures/imaging_control.png" alt="Module Control" width="250"/>
 
 Typically:
 - They are editable or readonly
