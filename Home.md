@@ -111,6 +111,9 @@ The actions taken by the inactivity monitor being triggered are:
 - Send new log messages to the central logging server.
 - Displaying a [modal](https://www.mathworks.com/help/matlab/ref/matlab.ui.figure-properties.html "MATLAB docs") dialog to the user of all actions taken (including those returned by managers.)
 
+# Logger
+Coming Soon
+
 # Quit Debugging Failsafe
 As discussed briefly in the [README](https://github.com/mwalsh161/CommandCenter/blob/master/README.md#debugging "README: debugging"), quitting in the middle of debugging can cause unexpected behavior.
 As such, there is a failsafe in place to prevent the user from accidentally doing this.

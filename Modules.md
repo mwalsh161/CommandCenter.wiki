@@ -137,9 +137,18 @@ From the perspective of the module, these are all inherited (with an exception t
  Intended to be used by a module's `instance` method to determine if a new instance should be created.
  This is currently only useful for Driver modules since they can accept input (one class can represent more than one physical piece of equipment identified by an input parameter like IP address, for example).
  - `Base.Module.logger`:
+ This provides access to a [logger](home#logger "Logger Wiki") instance.
+ If CommandCenter is loaded, it will have been set by CommandCenter's opening function to be the logger the rest of CommandCenter is using ([Logger.m](https://github.com/mwalsh161/CommandCenter/blob/master/%2BBase/Logger.m "Repo Location")).
+ If CommandCenter is not open, it resorts to its default value of the [console logger](https://github.com/mwalsh161/CommandCenter/blob/master/%2BBase/Logger_console.m "Repo Location").
+ - `Base.pref_handler.pref_set_try`:
+ Due to the implementation of [prefs](Prefs "Prefs Wiki"), errors when setting prefs are "downgraded" to warnings (because all of this is in a listener callback).
+ Warnings do not halt execution of the program which can be problematic in some cases.
+ Setting this to true will prevent the raising of the error (e.g. throwing the warnings), and the error can be retrieved in `last_pref_set_err` after attempting to set.
+ - `Base.pref_handler.last_pref_set_err` (readonly): The error that occurred on the last attempted set of a pref or empty.
 
 ### Events
  - `Base.Module.update_settings`:
+ When this event is triggered (by calling the [notify](https://www.mathworks.com/help/matlab/ref/handle.notify.html "MATLAB docs") method), CommandCenter performs the calls necessary to reload the settings panel (as if the module has been loaded/made active for the first time).
 
 ### Methods
  - `Base.Singleton.instance` (Abstract, Static):
