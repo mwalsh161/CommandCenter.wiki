@@ -277,10 +277,9 @@ Once properly overloaded, the warning definition of the method will never get ca
 
 ## Databases
 ### Properties
-**Make sure links to the general ["properties"](Modules#properties) still work as intended!**
-
+Coming Soon
 ### Methods
-
+Coming Soon
 ## Experiments
 Coming Soon
 
