@@ -86,6 +86,8 @@ Typically:
 This is the description of the default behavior for the module's `obj.get_settings()` method. See [common methods](#common-methods-properties-and-events) for more details. However, this can obviously be overloaded if desired (although I think it is flexible enough with properties that it wouldn't make sense to do so).
 
 # Module Singleton Behavior
+The most important thing to understand is that this behavior enforces calling the constructor of a module through that module's `instance` method (see [below](#methods "Module Methods Wiki") for details).
+
 The [singleton](https://github.com/mwalsh161/CommandCenter/blob/master/%2BBase/Singleton.m "Repo Location") class is the first class inherited by any module.
 It has a fairly straightforward job: ensure that instances that belong to the "same" physical entity will only generate a single instance.
 This is important to avoid a situation where two instances are attempting to represent the state of a single piece of hardware.
@@ -229,7 +231,44 @@ In the implicit case, `pref.auto_generated` will be set to `true`.
 ## Module Pattern
 This section is intended to cover a few additional patterns that are defined in `Base.Module` (not including the inherited [singleton patterns](#module-singleton-behavior "singleton behavior")).
 
-Coming Soon
+### Module as Properties (and garbage collecting)
+Suppose module `A` sets one of its property's default value to module `B`.
+As mentioned above, MATLAB only evaluates default properties once ([MATLAB help](https://www.mathworks.com/help/matlab/matlab_oop/specifying-properties.html#brqy3km-10 "MATLAB docs")), so module `A`'s constructor will re-instantiate module `B` if necessary.
+Regardless, module `A` will "re-set" that property to itself to trigger the listener described next.
+
+The part not covered here is what happens when module `B` is deleted while it is currently assigned to a property in module `A`.
+If the default value of the property in module `A` was anything related to a module (e.g. `B` itself, or `Base.Module.empty()` or `Modules.Imaging.empty()`) the constructor of `A` assigns a [PostSet listener](https://www.mathworks.com/help/matlab/matlab_oop/listening-for-changes-to-property-values.html "MATLAB docs") to that property (hence why in the case of the default value being `B`, it gets "re-set" after this listener is created).
+
+The `PostSet` listener then attaches another event listener on the `ObjectBeingDestroyed` event of the module being assigned to the property (module `B` in the above example).
+The callback to this event simply sets the original property that used to point to `B` to an empty array (`[]`).
+For example:
+```matlab
+module_A = A.instance(); % In the classdef, this has "prop = Base.Module.empty();"
+module_B = B.instance();
+module_A.prop = module_B;
+% This triggers module_A to attach a listener to module_B's ObjectBeingDestroyed event
+fprintf('%s\n', class(module_A.prop));
+delete(module_B); % This triggers module_B's notification of its ObjectBeingDestroyed event
+% This causes module_A to garbage collect its "prop" property
+fprintf('%s\n', class(module_A.prop));
+```
+would result in the following output:
+```matlab
+B      % The value being a handle to module_B (the instance of class B)
+double % The value being []
+```
+
+If this is loaded and an [active_module](Managers#shared-properties "Manager Properties") in CommandCenter, this will automatically update the GUI showing that `B` has been dereferenced (due to being deleted).
+This is all done from [Manager](Managers "Managers Wiki") PostSet listeners.
+
+### preflisteners
+The way class-based prefs work is to basically monopolize the Pre/Post Set/Get listeners such that the "meta" pref (e.g. the class-based pref instance) can be swapped out when the user tries to set or get the associated property. I will refer to these particular listeners as the "proplisteners".
+Because of this, and MATLAB's [limitations on listeners](https://www.mathworks.com/help/matlab/matlab_oop/events-and-listeners-concepts.html#bu6ly99 "MATLAB docs") (namely the unspecified order they are executed) requires a novel approach.
+
+This is solved by implementing `pref_handler`'s own concept of Pre/Post Set/Get listeners (referred to as "preflisteners") that are virtually (I should say, intended to be exactly) identical to MATLAB's implementation.
+Unfortunately MATLAB's eventlistener objects are all [Sealed](https://www.mathworks.com/help/matlab/matlab_oop/class-attributes.html "MATLAB docs"), so instead everything is attempted to be re-created in [Base.preflistener](https://github.com/mwalsh161/CommandCenter/blob/master/%2BBase/preflistener.m "Repo Location").
+
+The enabled _preflisteners_ get executed (in the order they are created) in the appropriate Pre/Post Set/Get _proplistener's_ callback that has already been setup for the original property in question.
 
 # Specific  Methods and Properties
 Coming Soon
