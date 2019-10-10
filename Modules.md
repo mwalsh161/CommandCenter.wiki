@@ -213,6 +213,17 @@ The default behavior is described in [settings](#settings).
 The inputs are the handle to the panel to place everything, the padding in pixels that should be used between settings and the margin specified as a 1x2 ([left, right]) double.
 This should iterate through the sequence of calls outlined in [Prefs](prefs "Prefs Wiki") to build the UI.
 It can retrieve a property's pref class by calling `mp = obj.get_meta_pref('pref1');`.
+- `Base.pref_handler.pref_handler` (constructor):
+Assigns any callbacks declared in class-based prefs (e.g. their `set` methods) and attaches [Post/Pre Set/Get listeners](https://www.mathworks.com/help/matlab/matlab_oop/listening-for-changes-to-property-values.html "MATLAB docs") to all of these prefs.
+- `el = Base.pref_handler.addlistener(...)`:
+Overloaded version of [handle.addlistener](https://www.mathworks.com/help/matlab/ref/handle.addlistener.html "MATLAB docs").
+If called in a way that would have normally returned an [event.proplistener](https://www.mathworks.com/help/matlab/ref/event.proplistener.html "MATLAB docs"), instead it returns a [Base.preflistener](https://github.com/mwalsh161/CommandCenter/blob/master/%2BBase/preflistener.m "Repo Location") (intended to be a drop-in replacement).
+- `prefs = Base.pref_handler.get_class_based_prefs()`:
+Returns a cell array of character arrays representing the name of all properties defined as class-based prefs.
+- `val = Base.pref_handler.get_meta_pref('name')`:
+Given the name of a _property_ (does not have to be defined as a class-based pref or a pref at all), return the governing class-based pref object.
+If it is not explicitly defined as a class-based pref, this method will inspect the default type and the current value to choose the appropriate class-based version and return an instance with default values.
+In the implicit case, `pref.auto_generated` will be set to `true`.
 
 
 ## Module Pattern
