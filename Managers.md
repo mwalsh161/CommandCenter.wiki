@@ -22,7 +22,7 @@ Coming Soon
 
 # Shared Methods
 Coming Soon
-## Inactive
+- Inactive:
 Coming Soon
 
 # Specific Methods and Properties

@@ -142,10 +142,11 @@ I will outline some relevant files as well.
       │   ├── Manager.m           # Manager superclass
       │   ├── ManagerContainer.m
       │   ├── Module.m            # Module superclass
-      |   ├── pref.m              # Pref superclass
-      |   ├── input.m             # Pref input superclass
-      |   ├── SmartImage.m        # SmartImage class
-      |   ├── SmartSample.m       # SmartSample class
+      │   ├── pref.m              # Pref superclass
+      │   ├── pref_handler.m      # Mixin to enable class-based prefs
+      │   ├── input.m             # Pref input superclass
+      │   ├── SmartImage.m        # SmartImage class
+      │   ├── SmartSample.m       # SmartSample class
       │   └── ...
       ├── +Modules                # Module abstract definitions
       │   ├── Database.m          # Database/saving module superclass
