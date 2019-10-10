@@ -270,11 +270,16 @@ Unfortunately MATLAB's eventlistener objects are all [Sealed](https://www.mathwo
 
 The enabled _preflisteners_ get executed (in the order they are created) in the appropriate Pre/Post Set/Get _proplistener's_ callback that has already been setup for the original property in question.
 
-# Specific  Methods and Properties
-Coming Soon
+# Specific Methods and Properties
+Each type of module may define further abstract components or implement opt-in methods/properties.
+A general pattern for opt-in methods is to define it in the superclass with a warning indicating the subclass should overload it.
+Once properly overloaded, the warning definition of the method will never get called, and the subclass definition will.
 
 ## Databases
-Coming Soon
+### Properties
+**Make sure links to the general ["properties"](Modules#properties) still work as intended!**
+
+### Methods
 
 ## Experiments
 Coming Soon
