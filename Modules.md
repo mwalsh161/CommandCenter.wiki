@@ -142,6 +142,9 @@ From the perspective of the module, these are all inherited (with an exception t
  This provides access to a [logger](home#logger "Logger Wiki") instance.
  If CommandCenter is loaded, it will have been set by CommandCenter's opening function to be the logger the rest of CommandCenter is using ([Logger.m](https://github.com/mwalsh161/CommandCenter/blob/master/%2BBase/Logger.m "Repo Location")).
  If CommandCenter is not open, it resorts to its default value of the [console logger](https://github.com/mwalsh161/CommandCenter/blob/master/%2BBase/Logger_console.m "Repo Location").
+ - `Base.Module.modules_package` (Abstract, Constant, Hidden):
+ The char array representation of the package name for that type of module.
+ For example, managers use this to know where to begin looking for modules of that type when you click on the associated menu in CommandCenter.
  - `Base.pref_handler.pref_set_try`:
  Due to the implementation of [prefs](Prefs "Prefs Wiki"), errors when setting prefs are "downgraded" to warnings (because all of this is in a listener callback).
  Warnings do not halt execution of the program which can be problematic in some cases.
@@ -277,20 +280,102 @@ Once properly overloaded, the warning definition of the method will never get ca
 
 ## Databases
 ### Properties
+- `Modules.Database.autosave` (Abstract):
+This is a flag that can be `true` or `false` and is used by the Database Manager to determine if it should be automatically called after an image or experiment are finished.
+
+### Methods
+- `Modules.Database.SaveIm(image_struct, ax, active_module, notes)` (Abstract):
+Method used to save images.
+The `image_struct` corresponds to a [SmartImage.info](smart-image#info-property "SmartImage info property") struct.
+The `ax` corresponds to the image axis which can be useful to extract current [clim](https://www.mathworks.com/help/matlab/creating_plots/change-mapping-of-data-values-into-the-colormap.html "MATLAB docs") settings but is **not** necessary to extract image data since that is in the `image_struct`.
+The `active_module` corresponds to the presently selected module handle in the "Saving" panel on the left of CommandCenter.
+This is not required to be the same module that took the image (again, that meta data can be found in `image_struct`!
+The `notes` input corresponds to the users notes entered in the "Saving" panel.
+This method is called by [DBManager's](https://github.com/mwalsh161/CommandCenter/blob/master/Modules/Managers/DBManager.m "Repo Location") `imSave` method.
+- `Modules.Database.SaveExp(image_struct, ax, active_module, notes)` (Abstract):
+Identical explanation to `SaveIm` (above) with a few differences.
+The first input is the `data` struct returned by an [experiment module's](#experiments) `GetData` method.
+This method is called by [DBManager's](https://github.com/mwalsh161/CommandCenter/blob/master/Modules/Managers/DBManager.m "Repo Location") `expSave` method.
+- `Modules.Database.LoadExp()`:
+This opt-in method should be the inverse of `SaveExp` in that it returns a `data` struct.
+For example, if this database module saved a file when executed, this method should prompt the user to choose a file then load the contents and return what originally was `data` (this may require re-building it if it was deconstructed in `SaveExp`).
+Called by [DBManager's](https://github.com/mwalsh161/CommandCenter/blob/master/Modules/Managers/DBManager.m "Repo Location") `expLoad` method.
+- `Modules.Database.LoadIm()`:
+Identical explanation to `LoadExp`, only instead of returning the original `data`, it should return the original `image_struct`.
+_Should_ be called by [DBManager's](https://github.com/mwalsh161/CommandCenter/blob/master/Modules/Managers/DBManager.m "Repo Location") `imLoad` method.
+However, this has yet to be transitioned from the hard-coded file loading procedure in CommandCenter "File" menu's "Load Image in CC" option which has a callback defined in [CommandCenter.m](https://github.com/mwalsh161/CommandCenter/blob/master/CommandCenter.m "Repo Location") named `file_load_image_Callback`.
+This is captured in [issue 67](https://github.com/mwalsh161/CommandCenter/issues/67).
+
+
+
+## Experiments
+### Properties
+- `Modules.Experiment.path`:
+The path name (char array) desired when running this experiment.
+The [Experiment manager](managers#experiment-manager) will check this value upon calling an experiment module's `run` method ([below](#methods-2)).
+If a name is supplied the manager will attempt to set it via the [path manager's](managers#path-manager) `select_path` method.
+The path manager will attempt to do this and prompt the user if necessary to define the path.
+
+### Events
+- `Modules.Experiment.save_request`:
+The [Experiment manager](managers#experiment-manager) will listen for a loaded experiment to [notify](https://www.mathworks.com/help/matlab/ref/handle.notify.html "MATLAB docs") about this event.
+Once notified, the manager will immediately go through the experiment ["autosave"](#methods-1) saving procedure (`DBManager.expSave(true)`).
+
+### Methods
+- `Modules.Experiment.run(statusH, managers, ax)`:
+When you click the "run" button in CommandCenter's "Experiment" panel, it calls the [Experiment manager's](managers#experiment-manager) `run` method which in turn calls this method.
+The inputs:
+    - `statusH` is a handle to the status message box's [text](https://www.mathworks.com/help/matlab/ref/text.html "Matlab docs") object.
+    The text displayed to the user can be updated by modifying the `String` property of the text object followed by a graphics update in MATLAB (one way of doing that is calling [drawnow](https://www.mathworks.com/help/matlab/ref/drawnow.html "MATLAB docs")).
+    - `managers` is a [ManagerContainer object](managers#manager-container) that provides access to all of the managers and figure handles.
+    It is the same object that CommandCenter assigns in the main workspace upon [launching](home#the-opening-function).
+    - `ax` is the [axes](https://www.mathworks.com/help/matlab/ref/axes.html "MATLAB docs") object that is the child of the data panel in CommandCenter's GUI.
+    If you would like a different type of axes, or multiple axes, it is acceptable to get the parent [panel](https://www.mathworks.com/help/matlab/ref/uipanel.html "MATLAB docs") by grabbing `ax.Parent`.
+    Once the handle to the parent has been stored in a variable, you can delete the axes by calling `delete(ax)` and work directly on the panel (which is essentially the same as a figure).
+- `Modules.Experiment.abort()`:
+When the user clicks abort on the status message box, the [Experiment manager's](managers#experiment-manager) `abort` method is called which in turn calls this method.
+It is up to the experiment's implementation of this method to decide how it will interpret the user's attempt to abort.
+Frequently, this method will toggle a property of the experiment which can serve to notify the `run` method that the user clicked "abort".
+The `run` method is then responsible for doing what is necessary to abort.
+Note that regardless of what `run` does with this information (if any), the experiment manager will **not** notify listeners of the experiment finishing, thus will not run `autosave` saving modules.
+See the [Experiment manager](managers#experiment-manager) for more info.
+- `Modules.Experiment.GetData(stageManager, imagingManager)`:
+This is called when the database module attempts to save an experiment.
+It is passed the stage manager and the imaging manger (however, this is legacy and all meta-data should be extracted at the time the experiment was run in the `run` method (see [issue 68](https://github.com/mwalsh161/CommandCenter/issues/68)!).
+- `Modules.Experiment.analyze(data)` (Static):
+This serves as the entry method to an experiment's overloaded `analyze(data)`. It is written in an opt-in style and looks for the `analyze(data)` method described in the `data` input. This can be a bit confusing!
+    1. User has a `data` struct that is the result of the DBManager's `ExpSave` method. This can be attained by database modules that simply write that struct to file, for example.
+    2. That `data` struct will have a field that was added by the database manager called `origin`. This field is the string name of the experiment module where it came from.
+    3. The user can call `Modules.Experiment.analyze(data)` to analyze the data. Obviously if the module that the data came from has not implemented its own `analyze` method, this will error appropriately.
+    - This "entry" method takes care of preparing the input to a module's `analyze` method by extracting the data returned by that experiment module's `GetData` method which is stored in the `data` field of `data` (in the database manager).
+- `[my_experiment_module].analyze(data)` (Static):
+I explicitly specify this because this isn't a traditional overloaded method scenario. The previous static method `Modules.Experiment.analyze(data)` will call _this_ static method.
+The input to _this_ static method is exactly the `data` struct that is returned by `GetData`.
+It should do what ever is necessary to analyze the data and return whatever it needs to.
+It is intentionally very open-ended, but for example: it could perfrom a fit and return that fit or it could open its own GUI to interact with the dataset.
+- `Modules.Experiment.new(experiment_name)` (Static):
+This method takes the name of an experiment and auto-generates the module (similar to how declaring a new class in MATLAB will auto-fill part of the file).
+The template for the new files and file contents is in [+Modules/*.template](https://github.com/mwalsh161/CommandCenter/tree/dev/%2BModules "Repo Location").
+
+## Imaging
+### Properties
 Coming Soon
 ### Methods
 Coming Soon
-## Experiments
-Coming Soon
-
-## Imaging
-Coming Soon
 
 ## Sources
+### Properties
+Coming Soon
+### Methods
 Coming Soon
 
 ## Stages
+### Properties
+Coming Soon
+### Methods
 Coming Soon
 
 ## Drivers
-Coming Soon
+Nothing!
+Drivers are meant to be an "anything goes" model.
+The reason they are still modules in the first place is to take advantage of [singleton behavior](#module-singleton-behavior), [prefs](#prefs), and [logging](home#logger).
