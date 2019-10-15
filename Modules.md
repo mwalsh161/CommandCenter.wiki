@@ -294,7 +294,7 @@ The `notes` input corresponds to the users notes entered in the "Saving" panel.
 This method is called by [DBManager's](https://github.com/mwalsh161/CommandCenter/blob/master/Modules/Managers/DBManager.m "Repo Location") `imSave` method.
 - `Modules.Database.SaveExp(image_struct, ax, active_module, notes)` (Abstract):
 Identical explanation to `SaveIm` (above) with a few differences.
-The first input is the `data` struct returned by an [experiment module's](#experiments) `GetData` method.
+The first input is the `data` struct returned by an [experiment module's](#methods-2) `GetData` method.
 This method is called by [DBManager's](https://github.com/mwalsh161/CommandCenter/blob/master/Modules/Managers/DBManager.m "Repo Location") `expSave` method.
 - `Modules.Database.LoadExp()`:
 This opt-in method should be the inverse of `SaveExp` in that it returns a `data` struct.
@@ -319,7 +319,7 @@ The path manager will attempt to do this and prompt the user if necessary to def
 ### Events
 - `Modules.Experiment.save_request`:
 The [Experiment manager](managers#experiment-manager) will listen for a loaded experiment to [notify](https://www.mathworks.com/help/matlab/ref/handle.notify.html "MATLAB docs") about this event.
-Once notified, the manager will immediately go through the experiment ["autosave"](#methods-1) saving procedure (`DBManager.expSave(true)`).
+Once notified, the manager will immediately go through the experiment ["autosave"](#properties-1) saving procedure (`DBManager.expSave(true)`).
 
 ### Methods
 - `Modules.Experiment.run(statusH, managers, ax)`:
