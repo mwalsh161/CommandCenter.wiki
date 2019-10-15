@@ -44,6 +44,8 @@ As such, there are a few underlying components that will be referenced frequentl
 a class may inherit properties and methods from other classes (called the superclasses). This is a very important fundamental concept of OOP and building module frameworks.
  - [**Abstract classes:**](https://www.mathworks.com/help/matlab/matlab_oop/abstract-classes-and-interfaces.html "MATLAB docs")
  classes that are designed to be inherited (e.g. superclasses) have the additional ability to define "abstract" properties and/or methods. If a subclass inherits such a superclass it *must* explicitly define those abstract components.
+ - [**Event/Property Listeners:**](https://www.mathworks.com/help/matlab/matlab_oop/events-and-listeners.html "MATLAB docs")
+ Event and listeners are an important aspect of CommandCenter. [Managers](managers) will frequently setup listeners to various events defined by [handle objects](https://www.mathworks.com/help/matlab/ref/handle-class.html "MATLAB docs") or different types of [modules](modules).
 
  ## Unique to this codebase
  - [**Module:**](Modules) at its most basic form, a module is a class that is meant to provide control over some aspect of an experiment (e.g. a laser, camera and database/filesystem).
