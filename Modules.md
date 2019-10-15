@@ -278,6 +278,10 @@ Each type of module may define further abstract components or implement opt-in m
 A general pattern for opt-in methods is to define it in the superclass with a warning indicating the subclass should overload it.
 Once properly overloaded, the warning definition of the method will never get called, and the subclass definition will.
 
+Whenever I mention a method is called by interacting with CommandCenter or called via the manager, they mean the _exact_ same thing (I am probably just being lazy).
+A module method is **never** called directly from the GUI.
+It will always call a manager method that in turn calls the module method in a sandbox (see the `sandboxed_function` [method in managers](managers#shared-methods) for details).
+
 ## Databases
 ### Properties
 - `Modules.Database.autosave` (Abstract):
@@ -288,7 +292,7 @@ This is a flag that can be `true` or `false` and is used by the Database Manager
 Method used to save images.
 The `image_struct` corresponds to a [SmartImage.info](smart-image#info-property "SmartImage info property") struct.
 The `ax` corresponds to the image axis which can be useful to extract current [clim](https://www.mathworks.com/help/matlab/creating_plots/change-mapping-of-data-values-into-the-colormap.html "MATLAB docs") settings but is **not** necessary to extract image data since that is in the `image_struct`.
-The `active_module` corresponds to the presently selected module handle in the "Saving" panel on the left of CommandCenter.
+The `active_module` corresponds to the presently selected module handle in the "Saving" panel on the left of CommandCenter (specifically corresponding to the DBManager's [`active_module` property](managers#shared-properties)).
 This is not required to be the same module that took the image (again, that meta data can be found in `image_struct`!
 The `notes` input corresponds to the users notes entered in the "Saving" panel.
 This method is called by [DBManager's](https://github.com/mwalsh161/CommandCenter/blob/master/Modules/Managers/DBManager.m "Repo Location") `imSave` method.
@@ -359,21 +363,142 @@ The template for the new files and file contents is in [+Modules/*.template](htt
 
 ## Imaging
 ### Properties
-Coming Soon
+- `Modules.Imaging.calibration` (um/#):
+This is currently set and used by the [Imaging manager](managers#imaging-manager) to convert the native imaging-friendly units of pixels or voltage to a distance in microns.
+The imaging module itself doesn't have to consider this at all in the module; everything there should be its native units.
+Currently a scalar double is all that is supported.
+Future versions will hopefully address these [issues](https://github.com/mwalsh161/CommandCenter/issues/69 "Issue 69").
+- `Modules.Imaging.uses_stage`:
+This instructs [SmartImages](smart-image "Wiki") to subtract out the specified stage when calculating positions.
+It is especially useful for confocal systems where the imaging device might also be considered a stage.
+When only the confocal imaging system and the associated `uses_stage` module is loaded, this effectively allows you to click around and move to the absolute location you want rather than relative motion.
+- `Modules.Imaging.path`:
+The path name (char array) desired when taking an image (very similar to `Modules.Experiment.path`).
+The [Imaging manager](managers#imaging-manager) will check this value upon calling an imaging module's `snap` and `startVideo` methods ([below](#methods-3)).
+If a name is supplied the manager will attempt to set it via the [path manager's](managers#path-manager) `select_path` method.
+The path manager will attempt to do this and prompt the user if necessary to define the path.
+- `Modules.Imaging.ROI` (Abstract, SetObservable):
+A 2x2 double array (`[xMin, xMax; yMin, yMax]`) specifying the current region-of-interest in the native units of the imaging device (e.g. pixels, voltage, etc.)
+This is what ends up getting set in the ROI region of the imaging settings panel.
+CommandCenter takes care of translating units (see [issue 69](https://github.com/mwalsh161/CommandCenter/issues/69) for a proposed change).
+It contains the SetObservable flag so that the imaging manager can keep the GUI up to date when/if this is changed elsewhere in MATLAB.
+- `Modules.Imaging.resolution` (Abstract, SetObservable):
+A 1x2 double array (`[x, y]`) specifying the size of the _x_ and _y_ axes of the image.
+The imaging module uses this to pre-allocate memory before calling the `snap` method.
+It contains the SetObservable flag so that the imaging manager can keep the GUI up to date when/if this is changed elsewhere in MATLAB.
+- `Modules.Imaging.continuous` (Abstract, SetObservable):
+This should be _set_ to `true` when the imaging device is taking a live, continuous acquisition, and `false` otherwise.
+The imaging manager watches this property to determine the action and text of the "Continuous"/"Stop" button in the settings panel.
+- `Modules.Imaging.maxROI` (Abstract):
+This is only used as a convenience for the user.
+When the user clicks the "O" button next to the ROI table in the settings panel, it resets the ROI to the value here.
+As such, it has the same format as `ROI` (defined above).
+
 ### Methods
-Coming Soon
+- `Modules.Imaging.Imaging/delete` (Constructor/Destructor):
+Because imaging modules define the `calibration` property but don't define any prefs of their own, the module constructor/destructor play a role to handle this property as if it were a [pref](#prefs).
+This is also addressed in [issue 69](https://github.com/mwalsh161/CommandCenter/issues/69).
+- `metric = Modules.Imaging.focus(ax,stageHandle)`:
+This method is responsible for auto-focussing.
+It is called when the user clicks the "Auto Focus" button in the settings panel.
+The first argument is a handle to [axes](https://www.mathworks.com/help/matlab/ref/axes.html "MATLAB docs") such that the method can keep the user informed on what is happening.
+The second argument is a handle to the active stage module (from the stage manager's `active_module` [property](managers#shared-properties)) that will be used to focus.
+The method should return a metric which is optionally returned when the ImagingManager's `autofocus` method is called.
+- `Modules.Imaging.snap(imHandle)`:
+This method is responsible for acquiring the image and is called when the "Snap" button in the settings panel is pressed.
+The image should be saved to the `CData` property of imHandle (a MATLAB [image](https://www.mathworks.com/help/matlab/ref/matlab.graphics.primitive.image-properties.html "MATLAB docs") object).
+For modules that raster (like confocal imagers) it is ideal if it is continusously updated with periodic calls to flush the graphics queue (like [drawnow](https://www.mathworks.com/help/matlab/ref/drawnow.html "MATLAB docs")).
+- `Modules.imaging.startVideo(imHandle)`:
+Similar to `snap`, but should keep going!
+The ideal technique is to have this method setup a [timer](https://www.mathworks.com/help/matlab/ref/timer-class.html "MATLAB docs") object that will keep updating until `stopVideo` is called.
+However, a loop conditional on a stop flag can also work.
+This should also toggle the `continuous` property to `true`.
+Setting `continuous` to `true` will also result in the button changing from "Continuous" to "Stop" (which also switches the callback as such).
+- `Modules.imaging.stopVideo()`:
+This should stop whatever acquisition loop is taking place and once finished, set the `continuous` property to `false`.
+This will result in the button getting restored to "Continuous".
 
 ## Sources
+Sources have a slightly more intimate connection with the CommandCenter GUI than other modules.
+There are a couple properties/methods implemented that I will describe here, but not list below.
+`obj.CC_dropdown` gets set by the source manager when a source gets loaded.
+It is a struct that contains the handle to the uicontrol object and the index of the position of the module in the `String` property of the uicontrol.
+The constructor attaches a listener to the `obj.source_on` property that calls its own `obj.updateCommandCenter(~,~)` method.
+This method uses the information in `obj.CC_dropdown` to color itself <font color=green>green</font> when on and <font color="red">red</font> when off in the dropdown list of modules enabled.
+
+
 ### Properties
-Coming Soon
+- `Modules.Source.source_on`:
+Boolean representing if the source is hitting the sample.
+
 ### Methods
-Coming Soon
+These four methods outlined below can usually obey the following relationship (handy to understand, but not 100% necessary in practice):
+```
+on  -> inverse(off)
+arm -> inverse(blackout)
+```
+
+- `Modules.Source.on()`:
+Responsible for turning the source on.
+Ideally, this is done as fast as possible, perhaps by opening a shutter or AOM.
+If it is also necessary to turn the power on, or some slow action, it should also be performed, but should be conditional on being required (see `arm`)!
+This is called after `arm` when the "On" button in the settings panel is pressed.
+- `Modules.Source.off()`:
+Prevent the source from hitting the sample as quickly as possible.
+This usually entails turning off a shutter or AOM rather than turning the power of the source off (see `blackout`).
+This method is the only one called when pressing "Off" in the settings panel.
+- `Modules.Source.arm()`:
+This should "prepare" a source to be turned on via the `on` method.
+This method is expected to take longer than `on` and can be called as such.
+It is always called prior to `on` when pressing the "On" button in the settings panel.
+- `Modules.Source.blackout()`:
+This method should take whatever action is necessary to ensure there is nothing from the source that hits the sample.
+Typically this means powering off the source entirely, even if takes extra time.
 
 ## Stages
+You may notice a few design choices below between what is observable between `position` and `Moving`.
+Because it is easier for most stages to query their position rather than having them periodically update it, I decided to have the stage manager only care if a stage is moving.
+This shifts the responsibility of keeping `position` up to date from the module to the stage manager which hopefully makes it much easier to write stage modules.
+See the [stage manager](managers#stage-manager) for details, but basically it sets up a [timer](https://www.mathworks.com/help/matlab/ref/timer-class.html "MATLAB docs") while `continuous` is `true` to periodically poll the stage `position`.
+This design choice also allows the stage module to use a [get method](https://www.mathworks.com/help/matlab/matlab_oop/property-get-methods.html "MATLAB docs") nicely for the `position` property.
+
 ### Properties
-Coming Soon
+- `Modules.Stage.calibration` (um/#):
+This is very similar to imaging module's `calibration` [property](#properties-3).
+It is set during calibration with the Imaging manager when an imaging module has `uses_stage` set to the name of an active_stage.
+Definitely a current weakness at the moment because it is not very general.
+Hopefully [issue 69](https://github.com/mwalsh161/CommandCenter/issues/69) can also address this.
+- `Modules.Stage.position` (Abstract):
+This property should provide an up-to-date position as a 1x3 double when queried.
+It is perfectly acceptable to do this with a [get method](https://www.mathworks.com/help/matlab/matlab_oop/property-get-methods.html "MATLAB docs").
+- `Modules.Stage.Moving` (Abstract, SetObservable):
+A boolean representing if the stage is currently moving.
+The stage manager will listen to this property to determine when it should periodically poll the `position` property.
+- `Modules.Stage.xRange` (Abstract, Constant): The total range (1x2 double: `[min, max]`) in the x dimension.
+- `Modules.Stage.yRange` (Abstract, Constant): The total range (1x2 double: `[min, max]`)in the y dimension.
+- `Modules.Stage.zRange` (Abstract, Constant): The total range (1x2 double: `[min, max]`)in the z dimension.
+ 
+ Note, it can be useful to have a way to change what the x, y, and z directions correspond to physically on the stage so that they can all be aligned if there are multiple stages.
+ There is no nice way of doing this yet (see [issue 70](https://github.com/mwalsh161/CommandCenter/issues/70)).
+
 ### Methods
-Coming Soon
+- `Modules.Stage.Stage/delete` (Constructor/Destructor):
+Because stage modules define the `calibration` property but don't define any prefs of their own, the module constructor/destructor play a role to handle this property as if it were a [pref](#prefs).
+This is also addressed in [issue 69](https://github.com/mwalsh161/CommandCenter/issues/69).
+- `Modules.Stage.move(x,y,z)`:
+Move the stage to the provided coordinate.
+The module should allow any of the values to be empty arrays and interpret that as ignoring setting that axis.
+- `Modules.Stage.home()`:
+Reset the stage to a well-known location.
+Depending on the type of stage, this could be just going to (0,0,0) or running a homing routine to reference a hardware switch in the stage (e.g. a well-known location).
+- `Modules.Stage.abort(immediate)`:
+This should abort any active motion of the stage.
+If `immediate` is `false`, this can be done in a controlled manner.
+In the case where `immediate=true`, this should be done as fast as possible even if it it will need ot be re-homed after.
+In the settings panel, the `immediate=true` scenario can be invoked by pressing the abort button again (it will have turned red).
+- `Modules.Stage.getCalibratedPosition()`:
+This provides a method to apply the stage `calibration` to its `position` in a more regulated way (e.g. check for wrong size and NaN).
+Upon an error, instead of raising it in a fatal way, it is logged as an error and no calibration is applied instead.
 
 ## Drivers
 Nothing!
