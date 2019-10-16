@@ -52,8 +52,15 @@ This is because the ordering of the stages matters ([more info](managers#stage-m
 ## Path
 The first set of options will be the set of configured paths that have already been created. Clicking on them will execute the instructions to transition the setup to that path.
 
+<img src="static/CC_captures/paths.png" alt="Paths Menu" width="225"/>
+
 Assuming paths exist, the other available options are (some might not exist if there are no defined paths yet):
-- **New Path:** Open a UI to create a new path and associated set of instructions. See the [path manager](managers#path-manager "Path Manager Wiki") for details.
+- **New Path:** Open a UI to create a new path and associated set of instructions. See the [path manager](managers#path-manager "Path Manager Wiki") for details and relevant screenshots.
+    - You can add a series of instructions.
+    - Instructions can be particular method calls of modules where you specify all relevant inputs (including any necessary to get the module instance).
+    - Instructions can also be simple MATLAB expressions. Two handy ones:
+        - Do nothing: `drawnow`
+        - Manual change: `uiwait(warndlg('Please flip the mirror to go to the spectrometer!','Action Required!'))`
 - **New Alias:** Create a new alias for an existing path.
 - **Remove Path/Alias:** Remove an existing path or alias permanently. Note that aliases will **not** be cleaned up even if their target path gets removed!
 - **View All:** Open a viewer to inspect each path/alias and their associated set of instructions.
