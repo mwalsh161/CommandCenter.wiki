@@ -59,8 +59,14 @@ Assuming paths exist, the other available options are (some might not exist if t
     - You can add a series of instructions.
     - Instructions can be particular method calls of modules where you specify all relevant inputs (including any necessary to get the module instance).
     - Instructions can also be simple MATLAB expressions. Two handy ones:
-        - Do nothing: `drawnow`{:.matlab}
-        - Manual change: `uiwait(warndlg('Please flip the mirror to go to the spectrometer!','Action Required!','modal'))`{:.matlab}
+        - Do nothing:
+        ```matlab
+        drawnow
+        ````
+        - Manual change:
+        ```matlab
+        uiwait(warndlg('Flip the spectrometer mirror!','Action Required!','modal'))
+        ```
 - **New Alias:** Create a new alias for an existing path.
 - **Remove Path/Alias:** Remove an existing path or alias permanently. Note that aliases will **not** be cleaned up even if their target path gets removed!
 - **View All:** Open a viewer to inspect each path/alias and their associated set of instructions.
