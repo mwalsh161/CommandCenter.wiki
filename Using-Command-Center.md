@@ -177,6 +177,8 @@ From a filesystem perspective, nested folders that begin with a "+" sign _are_ M
 This section explains the various controls on the side panel.
 - Each [manager](managers "Managers Wiki") (except the "Path" manager) gets their own section.
 - Every manager except the "Experiment" manager is capable of having multiple modules loaded simultaneously.
+- Every manager acts as the "go-between" for the GUI and the active module.
+The link will be described below in their specific sections.
 - The "active module" refers to the module whose name appears in the dropdown menu that is highlighted in <font color="#EF6464">red</font> below.
 - The control panel can be "minimized" by clicking towards the top as indicated by the <font color="#8AB2E9">blue</font> region below.
 - The length of the panel can be adjusted by dragging the bottom of the panel as indicated by the <font color="#CCB14C">gold</font> region below.
@@ -185,22 +187,49 @@ This section explains the various controls on the side panel.
 - A module's prefs are saved when the module is destroyed.
 This occurs when you unselect a module that is loaded via the [menus](#modules-menu) or close CommandCenter entirely.
 
-<img src="static/CC_captures/imaging_control.png" alt="Module Control Panel" width="250"/>
+><img src="static/CC_captures/imaging_control.png" alt="Module Control Panel" width="250"/>
 
 ## Stages
-Coming Soon
+References [StageManager](https://github.com/mwalsh161/CommandCenter/blob/master/Modules/Managers/StageManager.m "Repo Location") frequently.
+
+- _Visualize_ Button -> `StageManager.show(...)`.
+This opens up a figure with a 3D axis that represents the active stages and the current location of each of them.
+It draws them in the order of their stacked order (keep an eye on [issue 70](https://github.com/mwalsh161/CommandCenter/issues/70)).
+- 3-axis position setting: The value displayed to the left of the edit boxes is the stage's "local" position (e.g. not considering any other stages).
+The editable values to the right correspond to where you want to move when clicking the _Move_ button.
+If the _Relative_ checkbox is selected, this motion is relative to the stage's current position.
+If not, the position is interpreted as the absolute position you want to set the stage.
+- _Relative_ checkbox -> `StageManager.stage_rel(...)`.
+If selected, it will disable the directional arrows on the right portion of the panel (since those are meant to be relative motion).
+It also controls how the _Move_ button interprets the values in the 3-axis position inputs.
+- _Move_/_Abort_/_ABORT_ Button: This button takes on multiple roles which are set in `StageManager.active_stage_moving_update()`.
+    - _Move_ -> `StageManager.moveCallback` -> `StageManager.jog([dx,dy,dz])|move([x,y,z])` -> `Modules.Stage.move(x,y,z)`:
+    Move either relative or absolute to location specified.
+    Yes, there is a conditional jog/move call, but both do the appropriate calculation to call the module's `move` method.
+    - _Abort_ -> `StageManager.abort(immediate=false)` -> `Modules.Stage.abort(false)`
+    - _ABORT_ -> `StageManager.abort(immediate=true)` -> `Modules.Stage.abort(true)`: Depending on the stage module, this may not be different than _Abort_.
+
+<img src="static/CC_captures/panel_stage.png" alt="Stages Panel" width="567"/>
 
 ## Imaging
 Coming Soon
 
+<img src="static/CC_captures/panel_image.png" alt="Imaging Panel" width="220"/>
+
 ## Sources
 Coming Soon
+
+<img src="static/CC_captures/panel_source.png" alt="Sources Panel" width="220"/>
 
 ## Experiment
 Coming Soon
 
+<img src="static/CC_captures/panel_experiment.png" alt="Experiment Panel" width="220"/>
+
 ## Save Settings
 Coming Soon
+
+<img src="static/CC_captures/panel_save.png" alt="Saving/Database Panel" width="220"/>
 
 # Beyond the CommandCenter GUI
 The only additional information that I will supply here is how you can interact with CommandCenter from the console.
