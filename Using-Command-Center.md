@@ -2,9 +2,9 @@ A shorter intro of this can be found in the repo's [readme](https://github.com/m
 
 ## Contents
 - [Menus](#menus)
-    - [File Menu](#file)
-    - [Module Menus](#module)
-    - [Path Menu](#path)
+    - [File Menu](#file-menu)
+    - [Module Menus](#module-menus)
+    - [Path Menu](#path-menu)
 - [Manager Settings](#manager-settings)
 - [Module Selection](#module-selection)
 - [Module Control](#module-control)
@@ -16,7 +16,7 @@ A shorter intro of this can be found in the repo's [readme](https://github.com/m
 - [Beyond the CommandCenter GUI](#beyond-the-commandcenter-gui)
 
 # Menus
-## File
+## File Menu
 - **Load Image in CC:** This will take a file that has been saved by either `Databases.AutoSave`, `Databases.Manual`, or an equivalent module that saves data to the filesystem without modification and load the raw data back into CommandCenter's image panel.
 - **Open Image in New Window:** Identical to the previous option, however instead of loading in CommandCenter's image panel, it will open a new [_Smart Image_](smart-image "Smart Image Wiki") window.
 - **Camera Calibration:** If there is an active imaging module loaded, this will be enabled. It will go through a process of taking images and asking the user to draw lines between features and specifying their size. Using these lines, a calibration value will be generated. Special action is taken when the imaging device is the same as the stage (e.g. the case of galvos). See [Imaging modules](modules#imaging-manager "Imaging Modules Wiki") for more details.
@@ -34,7 +34,7 @@ A shorter intro of this can be found in the repo's [readme](https://github.com/m
 - **Git Pull:** Similar to reset, but also will remove CommandCenter from the MATLAB path (and all subdirectories) then perform a `git pull` before relaunching. Currently only supports pulling the `master` branch. If you were originally on the root path of the repo, you will be moved into a safe folder within the repo during all of this, then returned after finished.
 - **Send Logs:** Immediately send new log entries to the logging server. This is done by default when the inactivity monitor triggers or CommandCenter is closed.
 
-## Module
+## Module Menus
 _(Experiments, Stages\*\*, Imaging, Sources, Saving)_
 
 See [module selection](#module-selection) for a few examples.
@@ -51,7 +51,7 @@ Clicking on a module that is loaded (check marked) will result in unloading it a
 The "Edit" option at the end opens up a UI to modify the loaded stages.
 This is because the ordering of the stages matters ([more info](managers#stage-manager "Stage Manager Wiki")).
 
-## Path
+## Path Menu
 The first set of options will be the set of configured paths that have already been created. Clicking on them will execute the instructions to transition the setup to that path.
 
 <img src="static/CC_captures/paths.png" alt="Paths Menu" width="200"/>
@@ -151,7 +151,7 @@ To understand what each property does, see the [managers page](managers "Manager
 
 # Module Selection
 This is quite straight forward. Simply open the appropriate menu at the top of the application and navigate to the appropriate module.
-The description of the [module menus](#module)) describes this process.
+The description of the [module menus](#module-menus)) describes this process.
 
 Note, from a MATLAB perspective, nested [packages](https://www.mathworks.com/help/matlab/matlab_oop/scoping-classes-with-packages.html "MATLAB docs") will create submenus.
 
@@ -180,7 +180,10 @@ This section explains the various controls on the side panel.
 - The "active module" refers to the module whose name appears in the dropdown menu that is highlighted in <font color="#EF6464">red</font> below.
 - The control panel can be "minimized" by clicking towards the top as indicated by the <font color="#8AB2E9">blue</font> region below.
 - The length of the panel can be adjusted by dragging the bottom of the panel as indicated by the <font color="#CCB14C">gold</font> region below.
-- Under the ROI setting (above the binning field) there is a faint white line the delineates the end of the common controls for that [type of module](Modules "Modules Wiki") and the custom [settings/preferences](Modules#prefs "Prefs Wiki") defined for the particular active module.
+- Under the ROI setting (above the binning field) there is a faint white line the delineates the end of the common controls for that [type of module](Modules "Modules Wiki") and the custom [settings/preferences](Modules#settings "Module Settings Wiki") defined for the particular active module.
+- _Typically_ the settings are the module's [prefs](modules#prefs "Module Prefs Wiki").
+- A module's prefs are saved when the module is destroyed.
+This occurs when you unselect a module that is loaded via the [menus](#modules-menu) or close CommandCenter entirely.
 
 <img src="static/CC_captures/imaging_control.png" alt="Module Control Panel" width="250"/>
 

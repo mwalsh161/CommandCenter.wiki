@@ -82,8 +82,8 @@ This function has the responsibility to:
 ## Other relevant methods
 - `inactivity(timerH)` is called when the 30 minute timer discussed in the [opening function](the-opening-function) is triggered. See the [below](#inactivity-monitor "Inactivity Monitor Wiki") for more details on this concept.
 - `figure1_SizeChangeFcn(...)` is responsible for keeping the correct positions of various panels as the user changes the figure size.
-- `file_logger_Callback(...)` is called when the user clicks the "Logger Visible" option in the [File menu](using-command-center#file "File Menu Wiki") to toggle the logger's visibility.
-- `git_pull_master_Callback(...)` is the callback to the "Git Pull" [File menu](using-command-center#file "File Menu Wiki") option.
+- `file_logger_Callback(...)` is called when the user clicks the "Logger Visible" option in the [File menu](using-command-center#file-menu "File Menu Wiki") to toggle the logger's visibility.
+- `git_pull_master_Callback(...)` is the callback to the "Git Pull" [File menu](using-command-center#file-menu "File Menu Wiki") option.
 - `figure1_CloseRequestFcn(...)` cleans up everything that happened during CommandCenter's instantiation.
     - Deletes all managers (see [managers](managers#shared-methods) to see what this entails).
     - Deletes any leftover modules (frequently drivers that weren't cleaned up).
