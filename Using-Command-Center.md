@@ -37,6 +37,8 @@ A shorter intro of this can be found in the repo's [readme](https://github.com/m
 ## Module
 _(Experiments, Stages\*\*, Imaging, Sources, Saving)_
 
+See [module selection](#module-selection) for a few examples.
+
 These menus are populated dynamically from the corresponding package in [Modules/+*](https://github.com/mwalsh161/CommandCenter/tree/master/Modules "Repo Location").
 Any nested package is represented as a submenu for further organization.
 Clicking on any module will result in loading (making a new instance _if_ necessary) for use in the left panel.
@@ -155,9 +157,21 @@ Note, from a MATLAB perspective, nested [packages](https://www.mathworks.com/hel
 
 From a filesystem perspective, nested folders that begin with a "+" sign _are_ MATLAB packages, thus creating submenus.
 
-For example to load the package `Sources.msquared.SolsTiS`, located at [Modules/+Sources/+msquared/SolsTiS.m](https://github.com/mwalsh161/CommandCenter/blob/master/Modules/%2BSources/%2Bmsquared/SolsTiS.m "Repo Location") you would follow the menus as such and click on the "SolsTiS" option:
+>For example to load the package `Sources.msquared.SolsTiS`, located at [Modules/+Sources/+msquared/SolsTiS.m](https://github.com/mwalsh161/CommandCenter/blob/master/Modules/%2BSources/%2Bmsquared/SolsTiS.m "Repo Location") you would follow the menus as such and click on the "SolsTiS" option:
+>
+><img src="static/CC_captures/module_packages.png" alt="Module Packages" width="350"/>
 
-<img src="static/CC_captures/module_packages.png" alt="Module Packages" width="350"/>
+>Stages are slightly different because it is possible for their motion to be coupled.
+>This may be changed due to [issue 70](https://github.com/mwalsh161/CommandCenter/issues/70), specifically [this comment](https://github.com/mwalsh161/CommandCenter/issues/70#issuecomment-543313312).
+>
+> Regardless, the UI to select stages is fairly straightforward.
+> You can add modules by selecting the stage of interest on the left and pressing the right arrow.
+> Removing modules is similar; select the stage on the right and press the left arrow.
+> The "used" stage modules can be re-ordered with the up and down arrows at the bottom of the right panel.
+> Hitting continue will unload any loaded stage and load all selected stages (even if this requires unloading and reloading).
+> Pressing the "X" at the top right of the window cancels the operation.
+>
+><img src="static/CC_captures/menu_edit_stage.png" alt="Stage Edit" width="280"/>
 
 # Module Control
 This section explains the various controls on the side panel.
