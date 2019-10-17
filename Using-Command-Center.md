@@ -52,24 +52,84 @@ This is because the ordering of the stages matters ([more info](managers#stage-m
 ## Path
 The first set of options will be the set of configured paths that have already been created. Clicking on them will execute the instructions to transition the setup to that path.
 
-<img src="static/CC_captures/paths.png" alt="Paths Menu" width="225"/>
+<img src="static/CC_captures/paths.png" alt="Paths Menu" width="200"/>
 
 Assuming paths exist, the other available options are (some might not exist if there are no defined paths yet):
-- **New Path:** Open a UI to create a new path and associated set of instructions. See the [path manager](managers#path-manager "Path Manager Wiki") for details and relevant screenshots.
-    - You can add a series of instructions.
-    - Instructions can be particular method calls of modules where you specify all relevant inputs (including any necessary to get the module instance).
-    - Instructions can also be simple MATLAB expressions. Two handy ones:
-        - Do nothing:
-        ```matlab
-        drawnow
-        ````
-        - Manual change:
-        ```matlab
-        uiwait(warndlg('Flip the spectrometer mirror!','Action Required!','modal'))
-        ```
-- **New Alias:** Create a new alias for an existing path.
-- **Remove Path/Alias:** Remove an existing path or alias permanently. Note that aliases will **not** be cleaned up even if their target path gets removed!
-- **View All:** Open a viewer to inspect each path/alias and their associated set of instructions.
+
+**New Path:** Open a UI to create a new path and associated set of instructions. See the [path manager](managers#path-manager "Path Manager Wiki") for details.
+
+> Step 1: You will first need to enter a name for the path; any ASCII string will do.
+>
+> <img src="static/CC_captures/new_path_name.png" alt="Path Name" width="330"/>
+
+> Next, you will be presented with many menu options.
+> The first set of these mirror the menus in CommandCenter and are intended to behave in a similar way.
+> Once discussing how the module menus work, we will look at the last option "Function (no module)".
+>
+><img src="static/CC_captures/path_instructions.png" alt="Path Instructions" width="400"/> 
+
+> Once you select a module, if input is required in the constructor, you will be presented with a dialog to fill these values.
+> Remember, CommandCenter [modules are singleton](modules#module-singleton-behavior "Module Wiki"), so if this module is already loaded, you are simply grabbing that instance in this process, not generating a new one.
+> **IMPORTANT** note: the values are as if you were typing in the console!
+> This means that a char array must be enclosed in single quotes (as you can see below).
+>
+><img src="static/CC_captures/path_module_instantiation.png" alt="Path Module Instantiation" width="330"/>
+
+> Once you have supplied the required inputs and the module can be instantiated/retrieved, you will be provided with a list of public methods provided by that module.
+> Select the one you want to call and press "OK".
+>
+><img src="static/CC_captures/path_module_method.png" alt="Path Module Method" width="180"/>
+
+> Similar to module instantiation, if input is necessary, you will be provided with the option to input it.
+> **IMPORTANT** note: as with module instantiation, these values are interpreted as if you typed in the MATLAB console (hence the single quotes required for char arrays).
+>
+><img src="static/CC_captures/path_method_input.png" alt="Path Module Input" width="330"/>
+
+> Now, you are asked if you would like to add another instruction.
+> Pressing "No" will close all dialogs and save the path with the existing instructions.
+> If you cancelled instruction entry or it errored and it resulted in no instructions, pressing "No" will cancel the whole process.
+> Pressing "Yes" will always take you back to step 1.
+>
+><img src="static/CC_captures/path_add_instr.png" alt="Path Add Another Instructions" width="400"/> 
+
+> The other option from step 1 is to selection "Function (no module)".
+> This will result in a dialog opening to enter a MATLAB expression.
+> As previously pointed out, this is just as if you were entering it on the MATLAB console.
+>
+><img src="static/CC_captures/path_function.png" alt="Path Function Call" width="270"/>
+>
+> Two very handy function calls:
+>> The following call is useful when nothing needs to be done to switch paths.
+>> Perhaps there is a beam splitter that sends your signal to this detector as well.
+>> In that scenario, simply calling the following will result in doing "nothing".
+>> ```matlab
+>> drawnow()
+>> ```
+>
+>> The following call is useful when the action required is all manual and the operator needs to perform a physical action on the setup.
+>> This is quite common, for example if you need to rotate a polarizer or flip a flippable mirror.
+>> In that scenario, pausing code evaluation is necessary until the action can be confirmed as complete:
+>> ```matlab
+>> uiwait(warndlg('Flip the spectrometer mirror!','Action Required!','modal'))
+>> ```
+>> The `uiwait` method pauses code evaluation, and the last `modal` input doesn't allow interaction with anything but the `warndlg` window.
+>> Pressing "OK" in the window will close it and resume operation.
+
+**New Alias:** Create a new alias for an existing path.
+
+> The new alias setup is much simpler.
+> Enter the name you would like for the alias (again, any valid ASCII char array) and select an existing target path/alias.
+>
+><img src="static/CC_captures/path_alias.png" alt="Path Add Another Instructions" width="180"/> 
+
+**Remove Path/Alias:** Remove an existing path or alias permanently. **Note** that aliases will **not** be cleaned up even if their target path gets removed!
+
+**View All:** Open a viewer to inspect each path/alias and their associated set of instructions.
+
+> The new alias setup is much simpler.
+> Two examples below show a path highlighted which lists the actions taken on the right and an alias highlighted that indicate it is an alias and show the name of the path it is an alias for.
+>
+><img src="static/CC_captures/path_view.png" alt="Path Add Another Instructions" width="444"/> 
 
 # Manager Settings
 Long story short, [managers](managers "More Info") are responsible for linking the left panel UI controls to the loaded module methods.
