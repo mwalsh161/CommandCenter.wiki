@@ -112,10 +112,10 @@ Assuming paths exist, the other available options are (some might not exist if t
 >> This is quite common, for example if you need to rotate a polarizer or flip a flippable mirror.
 >> In that scenario, pausing code evaluation is necessary until the action can be confirmed as complete:
 >> ```matlab
->> uiwait(warndlg('Flip the spectrometer mirror!','Action Required!','modal'))
+>> questdlg('Flip the spectrometer mirror!','Action Required!','Done','Done')
 >> ```
->> The `uiwait` method pauses code evaluation, and the last `modal` input doesn't allow interaction with anything but the `warndlg` window.
->> Pressing "OK" in the window will close it and resume operation.
+>> `questdlg` calls `uiwait` to pause code evaluation, and uses a `modal` figure which doesn't allow interaction with anything but the `questdlg` window.
+>> Pressing "Done" (or closing with the "X") in the window will close it and resume operation.
 
 **New Alias:** Create a new alias for an existing path.
 
